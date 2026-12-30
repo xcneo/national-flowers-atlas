@@ -1,0 +1,59 @@
+{
+ "countries": 199,
+ "entity_type": {
+  "un_member": 193,
+  "un_observer": 2,
+  "other_polity": 4
+ },
+ "official_status": {
+  "official": 81,
+  "conflicting": 6,
+  "public_vote": 5,
+  "widely_cited": 1,
+  "none": 54,
+  "unconfirmed": 52
+ },
+ "country_nativity": {
+  "endemic": 7,
+  "native": 45,
+  "mixed": 12,
+  "not_native": 14,
+  "cultivated": 3,
+  "unresolved": 0,
+  "not_applicable": 118
+ },
+ "mixed_basis": {
+  "between_designations": 12,
+  "within_designation": 0,
+  "both": 0
+ },
+ "countries_with_official_flower": 66,
+ "official_designations": 135,
+ "official_records": 137,
+ "other_records": 58,
+ "record_nativity": {
+  "endemic": 14,
+  "native": 89,
+  "introduced": 18,
+  "not_native": 11,
+  "cultivated": 4,
+  "unresolved": 1
+ },
+ "record_basis": {
+  "statutory": 16,
+  "executive_instrument": 21,
+  "administrative": 10,
+  "unspecified": 90,
+  "unofficial": 0
+ },
+ "record_type": {
+  "flower": 74,
+  "tree": 44,
+  "plant": 11,
+  "fruit": 6,
+  "crop": 2
+ },
+ "countries_reported_by_lim_only": 51,
+ "genus_records": 14,
+ "shared_region_records": 14
+}

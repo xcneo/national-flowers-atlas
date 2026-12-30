@@ -1,43 +1,71 @@
 # National Plants Atlas
 
-An interactive map of national plant emblems, including flowers, trees, fruits, and other named plants. Two questions are kept separate:
+A sourced dataset and interactive map of national plant emblems (flowers, trees, fruits and crops) around the world. It keeps two questions apart:
 
-1. Has a government actually designated this plant?
+1. Has a government officially designated this plant?
 2. Is the plant native to that country?
 
-## Open the map
+## What "official" means
 
-The page loads local JSON, so it needs a small web server:
+Lim et al. (2013) are a lead, not proof. Records whose only source read is that survey are labelled "Reported official, not independently verified" and have `designation_basis` set to `unspecified`. The [methodology](docs/methodology.md) explains this once. Current counts are in [`data/processed/summary.json`](data/processed/summary.json). The short report and infographic are on the [Findings](findings.html) page.
+
+## Use the data
+
+| File | Contents |
+|---|---|
+| `data/country_records.csv` | One row per country |
+| `data/processed/designations.csv` | One row per plant within a designation |
+| `data/processed/atlas.json` | The full dataset as JSON |
+| `data/processed/taxa.csv` | Accepted names, authorities and synonyms |
+| `data/processed/nativity_evidence.csv` | Original checklist rows behind each result |
+
+Read the [methodology](docs/methodology.md), [data dictionary](docs/data_dictionary.md), [sources](docs/sources.md) and [limitations](docs/limitations.md) before reusing the data.
+
+## View the atlas
 
 ```bash
 python3 -m http.server 8765
 ```
 
-Then open `http://127.0.0.1:8765`.
+Then open <http://127.0.0.1:8765>. The site is split into Overview, Map, Case studies, Findings, Methods, Data and References. It is static and can be served by GitHub Pages from the repository root.
 
-Hover or click a country, or use the country finder for small states that are hard to hit on the world map.
+## Rebuild
 
-The same folder can be published with GitHub Pages. No build step is required after `data/atlas.json` exists.
-
-## Method
-
-- Official status is reserved for a constitution, statute, decree, or government agency page.
-- The 2013 NUS compilation *Official Biological Emblems of the World*, based on government replies, is the baseline for older designations and for countries that reported having none.
-- Flower updates checked for this release include the Romanian peony law of 2022, Mongolia's Government Resolution No. 355 of 2014, Paraguay's Law 7380 of 2024, the Tajik presidential decree of October 2026, and agency pages for Singapore, Bhutan, Malta, South Africa, Bangladesh, Mexico, and the United States.
-- Other plant emblems added from later instruments include Canada's maple proclamation, the United States oak statute, Paraguay's lapacho law, and Portugal's cork-oak resolution.
-- Wikipedia's lists of national flowers and national trees were used as a comparison, not as a source.
-- Public votes, including Sweden in 2021, Israel in 2013, and the Dutch daisy vote in 2023, are not treated as statutes.
-- Nativity comes from Kew's World Checklist of Vascular Plants, accessed through GBIF. That checklist is the backbone of Plants of the World Online.
-- A species is native or introduced according to the checklist. A cultivated hybrid or garden class is scored as cultivated. A genus-level emblem is native if at least one species of that genus is native in the country. A country is mixed when some official emblems are native and others are not.
-- Every mapped record has one overall status. The 198 records are 82 official, 58 with no official emblem found, 47 unconfirmed, 3 public votes, 7 conflicting, and 1 widely cited.
-- Wikipedia links are for further reading. They are not the authority for a designation.
-
-## Rebuild the data
+Requires Python 3.9 or later and no extra packages. The build runs offline.
 
 ```bash
 python3 scripts/build_atlas.py
+python3 scripts/validate_records.py
+python3 scripts/validate_taxonomy.py
+python3 -m unittest discover tests
 ```
 
-## What this release does not claim
+## Layout
 
-A full re-reading of every national gazette was not possible here. Where the only support is the 2013 government-correspondence study, the country panel says so. Unconfirmed countries are left unconfirmed rather than filled from popular lists. A widely associated flower can still appear in the panel, labelled as not official.
+```
+data/raw/          curated inputs and the WCVP extract
+data/processed/    generated outputs
+scripts/           build, validation and extraction
+docs/              generated documentation
+tests/             unit and release tests
+```
+
+To change a record, edit the CSV files in `data/raw/` and rebuild. If you add a scientific name that is not in the extract, refresh it from Kew's download:
+
+```bash
+curl -L -o wcvp.zip https://sftp.kew.org/pub/data-repositories/WCVP/wcvp.zip
+unzip wcvp.zip -d wcvp
+python3 scripts/extract_wcvp.py wcvp
+```
+
+Then update the version details in `data/raw/release.json`.
+
+## Citation
+
+Neo Xuan Che (2026). National Plants Atlas (version 2.0.0) [Data set].
+
+Please also cite Lim, Tan & Tan (2013) and the World Checklist of Vascular Plants. Full references, the source register and acknowledgements are on the [References](references.html) page and in [docs/sources.md](docs/sources.md).
+
+## Licence
+
+See [LICENSE](LICENSE).

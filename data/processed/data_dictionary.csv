@@ -1,0 +1,88 @@
+table,field,layer,type,required,definition
+data/country_records.csv,country_code,id,code,true,ISO 3166-1 alpha-3 code. Kosovo uses the user-assigned code XKX.
+data/country_records.csv,country,id,text,true,Short English name of the country or territory.
+data/country_records.csv,entity_type,id,entity_type,true,Relationship of the entity to the United Nations.
+data/country_records.csv,baseline_2013,source,baseline_2013,true,Outcome recorded by Lim et al. (2013).
+data/country_records.csv,official_status,result,official_status,true,"Single overall status. official whenever at least one official record exists. When strongest_basis is unspecified, every such record is reported official, not independently verified."
+data/country_records.csv,uncertainty_reason,interpretation,uncertainty_reason,false,Category explaining a status other than official or none.
+data/country_records.csv,status_explanation,interpretation,text,true,Explanation of the overall status.
+data/country_records.csv,source_id,source,id,true,Source for the overall status.
+data/country_records.csv,source_url,source,url,true,Link to that source.
+data/country_records.csv,source_locator,source,text,false,Location within that source.
+data/country_records.csv,evidence_type,source,evidence_type,true,Kind of document that supports the overall status.
+data/country_records.csv,supporting_source_ids,source,list,false,Other sources consulted.
+data/country_records.csv,official_designations,result,int,true,Number of distinct official designations.
+data/country_records.csv,official_records,result,int,true,Number of official taxon records.
+data/country_records.csv,has_official_flower,result,bool,true,True when at least one official flower record exists.
+data/country_records.csv,strongest_basis,result,designation_basis,false,"Most formal basis among official records, in the order statutory, executive_instrument, administrative, unspecified."
+data/country_records.csv,official_emblems,result,list,false,Official records as 'plant name (accepted taxon)'.
+data/country_records.csv,country_nativity,result,country_nativity,true,Combined nativity of the official records.
+data/country_records.csv,mixed_basis,result,mixed_basis,false,Where the disagreement behind a mixed class arises.
+data/country_records.csv,botanical_regions,interpretation,list,true,WGSRPD Level 3 codes assigned to the country.
+data/country_records.csv,notes,interpretation,text,false,Additional context.
+data/processed/designations.csv,record_id,id,id,true,"Unique identifier of one taxon within one designation, for example USA-01-1."
+data/processed/designations.csv,designation_id,id,id,true,Identifier of the designation. Records that share it are taxa covered by a single designation.
+data/processed/designations.csv,country_code,id,code,true,ISO 3166-1 alpha-3 code. Kosovo uses the user-assigned code XKX.
+data/processed/designations.csv,country,id,text,true,Short English name of the country or territory.
+data/processed/designations.csv,plant_name,id,text,true,Common name used for display in the atlas.
+data/processed/designations.csv,source_id,source,id,true,Primary source for this designation. Key into sources.csv.
+data/processed/designations.csv,source_title,source,text,true,Title of the primary source.
+data/processed/designations.csv,source_url,source,url,true,"Link to the primary source, pointing to the relevant page where possible."
+data/processed/designations.csv,source_locator,source,text,false,"Article, clause, page or section within the source."
+data/processed/designations.csv,evidence_type,source,evidence_type,true,Kind of document that serves as the primary source.
+data/processed/designations.csv,supporting_source_ids,source,list,false,Other sources consulted for this record.
+data/processed/designations.csv,declared_designation,source,text,true,Title of the emblem as worded by the source.
+data/processed/designations.csv,declared_name,source,text,true,Name of the plant as worded by the source.
+data/processed/designations.csv,source_statement,source,text,true,"What the source says, without inference by the atlas."
+data/processed/designations.csv,designation_type,interpretation,designation_type,true,Standardised category of the emblem.
+data/processed/designations.csv,official_status,interpretation,official_status,true,"Standing of this designation. Only official, conflicting, public_vote and widely_cited occur at this level."
+data/processed/designations.csv,designation_basis,interpretation,designation_basis,true,"Nature of the act that established the designation, whether read directly or reported by a government source."
+data/processed/designations.csv,adopted_date,interpretation,date,false,"Date of adoption as YYYY, YYYY-MM or YYYY-MM-DD."
+data/processed/designations.csv,adopted_note,interpretation,text,false,Qualification of the adoption date.
+data/processed/designations.csv,scientific_name,interpretation,text,true,"Scientific name the atlas assigns to the designation, before resolution through WCVP."
+data/processed/designations.csv,taxon_rank,interpretation,taxon_rank,true,Rank at which the designation is interpreted.
+data/processed/designations.csv,identification_basis,interpretation,identification_basis,true,How scientific_name was obtained from declared_name.
+data/processed/designations.csv,identification_source_id,interpretation,id,false,"Source supporting the identification, when it differs from a direct reading of the primary source."
+data/processed/designations.csv,taxonomic_interpretation,interpretation,text,true,Explanation of the taxon the designation is taken to mean.
+data/processed/designations.csv,matched_name,source,text,false,"WCVP name matched to scientific_name, with its authority."
+data/processed/designations.csv,matched_status,source,text,false,"WCVP status of the matched name, such as Accepted or Synonym."
+data/processed/designations.csv,accepted_taxon,source,text,false,Accepted WCVP name used for scoring.
+data/processed/designations.csv,taxonomic_authority,source,text,false,Author citation of the accepted name.
+data/processed/designations.csv,wcvp_id,source,text,false,WCVP plant_name_id of the accepted taxon.
+data/processed/designations.csv,family,source,text,false,Family according to WCVP.
+data/processed/designations.csv,powo_url,source,url,false,Link to the accepted taxon in Plants of the World Online.
+data/processed/designations.csv,wcvp_range,source,text,false,WCVP's free-text description of the native range.
+data/processed/designations.csv,native_regions,source,list,false,"All WGSRPD Level 3 regions where WCVP records the taxon as native, excluding doubtful records."
+data/processed/designations.csv,evidence_here,source,evidence_here,true,"What the WCVP rows for this country's regions show. Native takes precedence over introduced, then doubtful."
+data/processed/designations.csv,regions_here,source,list,false,Regions assigned to this country that carry the evidence in evidence_here.
+data/processed/designations.csv,shared_region_only,interpretation,bool,true,True when nativity rests only on regions shared with other territories.
+data/processed/designations.csv,genus_species_native,source,int,false,"For genus records, the number of accepted non-hybrid species native in the country's regions."
+data/processed/designations.csv,genus_species_introduced,source,int,false,"For genus records, the number of accepted non-hybrid species recorded only as introduced in the country's regions."
+data/processed/designations.csv,biogeographical_interpretation,interpretation,text,true,What the atlas infers from the WCVP evidence for this country.
+data/processed/designations.csv,nativity_rule,result,nativity_rule,true,Classification rule applied.
+data/processed/designations.csv,nativity_status,result,nativity_status,true,Nativity class assigned by the atlas.
+data/processed/designations.csv,alternative_taxon,interpretation,text,false,Another plausible identification.
+data/processed/designations.csv,alternative_nativity,result,nativity_status,false,Nativity class the alternative taxon would receive.
+data/processed/designations.csv,classification_notes,interpretation,text,false,Caveats and context for the classification.
+data/processed/taxa.csv,wcvp_id,source,text,true,WCVP plant_name_id.
+data/processed/taxa.csv,accepted_taxon,source,text,true,Accepted WCVP name.
+data/processed/taxa.csv,taxonomic_authority,source,text,false,Author citation.
+data/processed/taxa.csv,first_published,source,text,false,Year of publication of the name.
+data/processed/taxa.csv,wcvp_rank,source,text,true,Rank in WCVP.
+data/processed/taxa.csv,wcvp_status,source,text,true,Status in WCVP.
+data/processed/taxa.csv,family,source,text,false,Family.
+data/processed/taxa.csv,hybrid_formula,source,text,false,"Parents of a hybrid, as given by WCVP."
+data/processed/taxa.csv,ipni_id,source,text,false,International Plant Names Index identifier.
+data/processed/taxa.csv,powo_url,source,url,false,Link in Plants of the World Online.
+data/processed/taxa.csv,synonym_count,source,int,true,Number of other WCVP names that point to this taxon.
+data/processed/taxa.csv,synonyms,source,list,false,"Those names, with authorities."
+data/processed/nativity_evidence.csv,record_id,id,id,true,Designation record.
+data/processed/nativity_evidence.csv,wcvp_id,source,text,true,Accepted taxon scored.
+data/processed/nativity_evidence.csv,plant_locality_id,source,text,false,WCVP identifier of the original distribution row. Empty when there is none.
+data/processed/nativity_evidence.csv,region_code,source,code,true,WGSRPD Level 3 code.
+data/processed/nativity_evidence.csv,region_name,source,text,true,WGSRPD Level 3 name.
+data/processed/nativity_evidence.csv,relation,interpretation,relation,true,How the region relates to the country.
+data/processed/nativity_evidence.csv,introduced,source,text,false,"Original WCVP flag: 0 native, 1 introduced."
+data/processed/nativity_evidence.csv,extinct,source,text,false,Original WCVP flag: 1 if extinct in the region.
+data/processed/nativity_evidence.csv,location_doubtful,source,text,false,Original WCVP flag: 1 if presence is doubtful.
+data/processed/nativity_evidence.csv,used,interpretation,bool,true,True when the row contributed to the classification.

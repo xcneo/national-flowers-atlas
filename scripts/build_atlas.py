@@ -1,493 +1,382 @@
 #!/usr/bin/env python3
-"""Build atlas.json: designations plus Kew/WCVP nativity checks via GBIF."""
+"""Rebuild every generated file from data/raw/. Works offline.
+
+Usage:
+    python3 scripts/build_atlas.py          # write outputs
+    python3 scripts/build_atlas.py --check  # fail if outputs are out of date
+"""
 
 from __future__ import annotations
 
+import csv
+import io
 import json
-import time
-import urllib.error
-import urllib.parse
-import urllib.request
-from pathlib import Path
+import sys
+from collections import Counter, defaultdict
 
-from plants import PLANTS
-from records import NONE_OR_POPULAR, RECORDS
-from tdwg_iso import build_tdwg_index
-from un_members import EXTRA_POLITIES, UN_MEMBERS
+from common import RAW, ROOT, SEP, UNRESOLVABLE_RANKS, Checklist, read_csv, read_json, split
+from docs_builder import build_docs
+from geometry import lighten
+from schema import COUNTRY_FIELDS, DESIGNATION_FIELDS, EVIDENCE_FIELDS, TABLES, TAXA_FIELDS, VOCAB
 
-ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "data"
-CACHE = DATA / "wcvp-cache.json"
-WCVP = "f382f0ce-323a-4091-bb9f-add557f3a9a2"
-UA = {"User-Agent": "national-flowers-atlas/1.0 (research; local build)"}
-
-COMMON_NAMES = {
-    "BOL": "Bolivia",
-    "BRN": "Brunei",
-    "COD": "Democratic Republic of the Congo",
-    "COG": "Republic of the Congo",
-    "CIV": "Côte d'Ivoire",
-    "CZE": "Czechia",
-    "GBR": "United Kingdom",
-    "IRN": "Iran",
-    "KOR": "South Korea",
-    "LAO": "Laos",
-    "FSM": "Micronesia",
-    "MDA": "Moldova",
-    "NLD": "Netherlands",
-    "PRK": "North Korea",
-    "RUS": "Russia",
-    "SYR": "Syria",
-    "TWN": "Taiwan",
-    "TZA": "Tanzania",
-    "USA": "United States",
-    "VEN": "Venezuela",
-    "VNM": "Vietnam",
-    "PSE": "Palestine",
-    "VAT": "Vatican City",
+NATIVE = {"native", "endemic"}
+FOREIGN = {"introduced", "not_native", "cultivated"}
+BASIS_ORDER = ["statutory", "executive_instrument", "administrative", "unspecified"]
+RULE_TEXT = {
+    "species_endemic": "Endemic under the species-level rule",
+    "species_native": "Native under the species-level rule",
+    "genus_native": "Native under the genus-level rule",
+    "introduced_only": "Introduced",
+    "absent": "Not native",
+    "no_wild_range": "Cultivated",
+    "horticultural": "Cultivated",
+    "doubtful_only": "Unresolved",
+    "no_range_data": "Unresolved",
+    "rank_too_broad": "Unresolved",
 }
 
 
-STATUS_LABEL = {
-    "official": "Official national plant emblem",
-    "national_plant": "Official national plant",
-    "public_vote": "Public vote, not a statute",
-    "conflicting": "Official sources disagree",
-    "widely_cited": "Widely cited, not verified as official",
-    "none": "No official national plant emblem found",
-    "unconfirmed": "Designation not confirmed",
-}
+class Crosswalk:
+    def __init__(self, rows):
+        self.names, self.members, self.parts = {}, defaultdict(set), defaultdict(set)
+        self.regions = defaultdict(dict)
+        for row in rows:
+            code, country = row["region_code"], row["country_code"]
+            self.names[code] = row["region_name"]
+            self.parts[code].add(country)
+            self.regions[country][code] = row["relation"]
+            if row["relation"] != "excluded":
+                self.members[code].add(country)
 
-FLOWER_STATUS_LABEL = {
-    "official": "Official national flower",
-    "national_plant": "Official national plant",
-    "public_vote": "Public vote, not a statute",
-    "conflicting": "Official sources disagree",
-    "widely_cited": "Widely cited, not verified as official",
-    "none": "No official national flower found",
-    "unconfirmed": "Flower designation not confirmed",
-}
+    def of(self, country):
+        return {code for code, rel in self.regions[country].items() if rel != "excluded"}
 
-KIND_LABEL = {
-    "flower": "National flower",
-    "tree": "National tree",
-    "plant": "National plant",
-    "fruit": "National fruit",
-    "crop": "National crop",
-}
+    def label(self, codes):
+        return sorted(self.names[code] for code in codes)
 
 
-def get_json(url: str, retries: int = 4):
-    last = None
-    for attempt in range(retries):
-        try:
-            req = urllib.request.Request(url, headers=UA)
-            with urllib.request.urlopen(req, timeout=40) as response:
-                return json.load(response)
-        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
-            last = exc
-            time.sleep(0.6 * (attempt + 1))
-    raise RuntimeError(f"GET failed {url}: {last}")
+ARTICLED = {"Bahamas", "Central African Republic", "Comoros", "Czech Republic", "Democratic Republic of the Congo",
+            "Dominican Republic", "Gambia", "Maldives", "Marshall Islands", "Netherlands", "Philippines",
+            "Republic of the Congo", "Solomon Islands", "United Arab Emirates", "United Kingdom", "United States"}
 
 
-def load_cache():
-    if CACHE.exists():
-        return json.loads(CACHE.read_text())
-    return {}
+def full_name(row):
+    return f"{row['taxon_name']} {row['taxon_authors']}".strip()
 
 
-def save_cache(cache):
-    CACHE.write_text(json.dumps(cache))
+def powo(row):
+    return f"https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:{row['powo_id']}" if row["powo_id"] else ""
 
 
-def canonical(name: str) -> str:
-    cleaned = name.replace("×", " ").replace(" x ", " ")
-    parts = cleaned.split()
-    if len(parts) == 1:
-        return parts[0].lower()
-    return " ".join(parts[:2]).lower()
-
-
-def accepted_key(name: str, cache: dict):
-    key = f"wcvp:{name}"
-    if key in cache:
-        return cache[key]
-    query = urllib.parse.urlencode({"q": name, "datasetKey": WCVP, "limit": 100})
-    data = get_json(f"https://api.gbif.org/v1/species/search?{query}")
-    wanted = canonical(name)
-    chosen = None
-    synonym = None
-    for item in data.get("results", []):
-        sci = item.get("canonicalName") or item.get("scientificName") or ""
-        if canonical(sci) != wanted:
-            continue
-        rank = item.get("rank")
-        status = item.get("taxonomicStatus")
-        if status == "ACCEPTED" and rank in {"SPECIES", "GENUS"}:
-            chosen = item
-            break
-        if synonym is None and status == "SYNONYM" and rank == "SPECIES":
-            synonym = item
-    if chosen is None:
-        chosen = synonym
-    if chosen and chosen.get("taxonomicStatus") == "SYNONYM" and chosen.get("acceptedKey"):
-        accepted = get_json(f"https://api.gbif.org/v1/species/{chosen['acceptedKey']}")
-        result = {
-            "usageKey": accepted.get("key"),
-            "scientificName": accepted.get("scientificName"),
-            "rank": accepted.get("rank"),
-            "status": accepted.get("taxonomicStatus"),
-            "declared": chosen.get("scientificName"),
-            "synonym": True,
-        }
-    elif chosen:
-        result = {
-            "usageKey": chosen.get("key"),
-            "scientificName": chosen.get("scientificName"),
-            "rank": chosen.get("rank"),
-            "status": chosen.get("taxonomicStatus"),
-            "declared": chosen.get("scientificName"),
-            "synonym": False,
-        }
-    else:
-        result = {"usageKey": None, "scientificName": name, "rank": None, "status": None, "synonym": False}
-    cache[key] = result
-    time.sleep(0.12)
-    return result
-
-
-def distributions(taxon_key: int, cache: dict):
-    key = f"dist:{taxon_key}"
-    if key in cache:
-        return cache[key]
-    data = get_json(
-        f"https://api.gbif.org/v1/species/{taxon_key}/distributions?limit=1000"
-    )
-    rows = []
-    for item in data.get("results", []):
-        source = item.get("source") or ""
-        location = item.get("locationId") or ""
-        if "World Checklist of Vascular Plants" not in source and not location.upper().startswith("TDWG:"):
-            continue
-        code = location.split(":")[-1].upper() if location.upper().startswith("TDWG:") else None
+def ranges(checklist, taxon_id):
+    """Split WCVP rows into native, introduced and doubtful region codes."""
+    native, introduced, doubtful = set(), set(), set()
+    for row in checklist.distribution.get(taxon_id, []):
+        code = row["area_code_l3"]
         if not code:
             continue
-        rows.append(
-            {
-                "tdwg": code,
-                "locality": item.get("locality"),
-                "introduced": item.get("establishmentMeans") == "INTRODUCED",
-            }
-        )
-    cache[key] = rows
-    time.sleep(0.12)
-    return rows
+        if row["location_doubtful"] == "1":
+            doubtful.add(code)
+        elif row["introduced"] == "1":
+            introduced.add(code)
+        else:
+            native.add(code)
+    return native, introduced, doubtful
 
 
-def genus_species(genus_key: int, cache: dict):
-    key = f"children:{genus_key}"
-    if key in cache:
-        return cache[key]
-    species = []
-    offset = 0
-    while True:
-        data = get_json(
-            f"https://api.gbif.org/v1/species/{genus_key}/children?limit=100&offset={offset}"
-        )
-        for item in data.get("results", []):
-            if item.get("rank") == "SPECIES" and item.get("taxonomicStatus") == "ACCEPTED":
-                species.append(item["key"])
-        if data.get("endOfRecords", True):
-            break
-        offset += 100
-        if offset > 400:
-            break
-    cache[key] = species
-    time.sleep(0.12)
-    return species
+def listing(names, limit=4):
+    names = list(names)
+    if not names:
+        return ""
+    if len(names) > limit:
+        return f"{', '.join(names[:limit])} and {len(names) - limit} more"
+    return names[0] if len(names) == 1 else f"{', '.join(names[:-1])} and {names[-1]}"
 
 
-def iso_set(rows, tdwg_index, introduced=False):
-    codes = set()
-    localities = []
-    for row in rows:
-        if bool(row["introduced"]) != introduced:
-            continue
-        if not introduced and row["introduced"]:
-            continue
-        if row["tdwg"]:
-            codes.update(tdwg_index.get(row["tdwg"], []))
-        if row["locality"]:
-            localities.append(row["locality"])
-    return codes, localities
+def assess(checklist, crosswalk, taxon, country, country_name):
+    """Apply the nativity rules to one accepted taxon in one country."""
+    name = taxon["taxon_name"]
+    plain = country_name
+    if country_name in ARTICLED:
+        country_name = "the " + country_name
+    is_genus = taxon["taxon_rank"] == "Genus"
+    native, introduced, doubtful = ranges(checklist, taxon["plant_name_id"])
+    here = crosswalk.of(country)
+    out = {"native_regions": crosswalk.label(native), "shared_region_only": False,
+           "genus_species_native": None, "genus_species_introduced": None}
 
+    if is_genus:
+        n_native = n_intro = 0
+        for member in checklist.members.get(taxon["genus"], []):
+            m_native, m_intro, _ = ranges(checklist, member)
+            if m_native & here:
+                n_native += 1
+            elif m_intro & here:
+                n_intro += 1
+        out.update(genus_species_native=n_native, genus_species_introduced=n_intro)
 
-def assess_taxon(scientific: str, rank: str, iso3: str, tdwg_index, cache):
-    if rank in {"hybrid", "cultivar group", "group"} or "×" in scientific or " x " in scientific.lower():
-        return {
-            "nativity": "cultivated",
-            "detail": "A cultivated hybrid or horticultural class, not a wild native species.",
-            "native_regions": [],
-            "introduced_here": False,
-            "checklist_name": scientific,
-            "checklist_url": None,
-        }
-
-    match = accepted_key(scientific, cache)
-    taxon_key = match.get("usageKey")
-    if not taxon_key:
-        return {
-            "nativity": "unresolved",
-            "detail": "No accepted Kew checklist match was found for this name.",
-            "native_regions": [],
-            "introduced_here": False,
-            "checklist_name": scientific,
-            "checklist_url": None,
-        }
-
-    checklist_url = f"https://www.gbif.org/species/{taxon_key}"
-    accepted_name = match.get("scientificName") or scientific
-    if "×" in accepted_name:
-        return {
-            "nativity": "cultivated",
-            "detail": f"Kew's checklist treats this name as the hybrid {accepted_name}, not a wild native species.",
-            "native_regions": [],
-            "introduced_here": False,
-            "checklist_name": accepted_name,
-            "checklist_url": checklist_url,
-        }
-    if match.get("synonym"):
-        synonym_note = f" Kew's checklist treats the declared name as a synonym of {accepted_name}."
+    if native & here:
+        evidence, hits = "native", native & here
+    elif introduced & here:
+        evidence, hits = "introduced", introduced & here
+    elif doubtful & here:
+        evidence, hits = "doubtful", doubtful & here
     else:
-        synonym_note = ""
-    native_codes = set()
-    introduced_codes = set()
-    native_regions = []
+        evidence, hits = "absent", set()
+    out.update(evidence_here=evidence, regions_here=crosswalk.label(hits))
+    where = listing(out["regions_here"])
+    paren = f" ({where})" if where and where != plain else ""
+    elsewhere = f"Native range: {taxon['geographic_area'] or listing(out['native_regions'])}."
 
-    if rank == "genus" or match.get("rank") == "GENUS":
-        children = genus_species(taxon_key, cache)
-        # Cap genus scans so a large genus cannot stall the build.
-        for child in children[:80]:
-            rows = distributions(child, cache)
-            codes, regions = iso_set(rows, tdwg_index, introduced=False)
-            intro, _ = iso_set(rows, tdwg_index, introduced=True)
-            native_codes.update(codes)
-            introduced_codes.update(intro)
-            if iso3 in codes:
-                native_regions.extend(regions[:4])
-                break
-        if iso3 not in native_codes:
-            for child in children[:80]:
-                rows = distributions(child, cache)
-                codes, regions = iso_set(rows, tdwg_index, introduced=False)
-                native_codes.update(codes)
-                native_regions.extend(regions[:2])
+    if not native:
+        if taxon["taxon_status"] == "Artificial Hybrid" or "cultigen" in taxon["geographic_area"]:
+            status, rule = "cultivated", "no_wild_range"
+            text = f"WCVP gives {name} no wild native range, so it is treated as a plant of cultivation."
+        else:
+            status, rule = "unresolved", "no_range_data"
+            text = f"WCVP gives no native range for {name}."
+    elif evidence == "native":
+        shared = all(crosswalk.regions[country][code] == "shared" for code in hits)
+        out["shared_region_only"] = shared
+        if is_genus:
+            status, rule = "native", "genus_native"
+            count = out["genus_species_native"]
+            text = f"At least one species in the genus {name} is native to {country_name}"
+            text += (f" ({count} in total; {where})." if paren else f" ({count} in total).") if count > 1 else f"{paren}."
+        elif all(crosswalk.parts[code] == {country} for code in native):
+            status, rule = "endemic", "species_endemic"
+            text = f"The whole native range of {name} ({where}) lies inside {country_name}."
+        else:
+            status, rule = "native", "species_native"
+            text = f"{name} is native to {country_name}{paren}."
+        if shared:
+            text += f" {'This region is' if len(hits) == 1 else 'These regions are'} shared with other territories, so presence inside {country_name} itself is assumed."
+    elif evidence == "introduced":
+        status, rule = "introduced", "introduced_only"
+        text = f"{name} occurs in {country_name}{paren} only as an introduced plant. {elsewhere}"
+    elif evidence == "doubtful":
+        status, rule = "unresolved", "doubtful_only"
+        text = f"WCVP flags the presence of {name} in {where} as doubtful."
     else:
-        rows = distributions(taxon_key, cache)
-        native_codes, native_regions = iso_set(rows, tdwg_index, introduced=False)
-        introduced_codes, _ = iso_set(rows, tdwg_index, introduced=True)
+        status, rule = "not_native", "absent"
+        text = f"WCVP has no record of {name} in {country_name}, so it is treated as not native. {elsewhere}"
+    text = text.replace("..", ".")
+    out.update(nativity_status=status, nativity_rule=rule, biogeographical_interpretation=text)
+    return out
 
-    native_here = iso3 in native_codes
-    introduced_here = iso3 in introduced_codes and not native_here
-    if native_here:
-        nativity = "native"
-        detail = "Kew's World Checklist records this taxon as native in at least one botanical region of this country." + synonym_note
-    elif introduced_here:
-        nativity = "introduced"
-        detail = "Kew's World Checklist records this taxon as introduced, not native, in this country." + synonym_note
-    elif native_codes:
-        nativity = "not_native"
-        detail = "Kew's World Checklist does not record this taxon as native in this country." + synonym_note
+
+def assess_unlisted(row):
+    out = {"native_regions": [], "regions_here": [], "evidence_here": "not_in_wcvp", "shared_region_only": False,
+           "genus_species_native": None, "genus_species_introduced": None}
+    if row["taxon_rank"] == "tribe":
+        out.update(nativity_status="unresolved", nativity_rule="rank_too_broad",
+                   biogeographical_interpretation=f"{row['scientific_name']} is too broad to assign a single native range.")
     else:
-        nativity = "unresolved"
-        detail = "The checklist match did not yield a usable native range." + synonym_note
+        out.update(nativity_status="cultivated", nativity_rule="horticultural",
+                   biogeographical_interpretation=f"{row['scientific_name']} is a plant of cultivation with no wild native range.")
+    return out
 
-    # Endemic if every mapped native ISO code is this country.
-    endemic = (
-        rank != "genus"
-        and match.get("rank") != "GENUS"
-        and native_here
-        and native_codes
-        and native_codes <= {iso3}
-    )
-    if endemic:
-        nativity = "endemic"
-        detail = "Kew's World Checklist records the native range only inside this country." + synonym_note
 
+def interpretation(row, matched, accepted):
+    text = row["taxonomic_interpretation"]
+    if accepted is None:
+        return text
+    if not text:
+        target = f"the genus {accepted['taxon_name']}" if accepted["taxon_rank"] == "Genus" else row["scientific_name"]
+        text = f"The designation refers to {target}."
+    if matched["plant_name_id"] != accepted["plant_name_id"]:
+        text += f" WCVP lists {full_name(matched)} as {matched['taxon_status'].lower()} and places it under {full_name(accepted)}."
+    return text
+
+
+def combine(statuses):
+    """Combine record-level nativity into one country-level class."""
+    statuses = list(statuses)
+    if not statuses:
+        return "not_applicable"
+    scored = {s for s in statuses if s != "unresolved"}
+    if not scored:
+        return "unresolved"
+    if scored & NATIVE and scored & FOREIGN:
+        return "mixed"
+    if scored == {"endemic"}:
+        return "endemic"
+    if scored <= NATIVE:
+        return "native"
+    return "cultivated" if scored == {"cultivated"} else "not_native"
+
+
+def mixed_basis(records):
+    if combine(r["nativity_status"] for r in records) != "mixed":
+        return ""
+    groups = defaultdict(list)
+    for r in records:
+        groups[r["designation_id"]].append(r["nativity_status"])
+    combined = {combine(v) for v in groups.values()}
+    within = "mixed" in combined
+    between = bool(combined & NATIVE) and bool(combined & FOREIGN)
+    return "both" if within and between else "within_designation" if within else "between_designations"
+
+
+# ---------------------------------------------------------------- build
+
+def load():
     return {
-        "nativity": nativity,
-        "detail": detail,
-        "native_regions": sorted(set(native_regions))[:12],
-        "introduced_here": introduced_here,
-        "checklist_name": match.get("scientificName") or scientific,
-        "checklist_url": checklist_url,
-        "native_country_count": len(native_codes),
+        "release": read_json(RAW / "release.json"),
+        "countries": read_csv(RAW / "countries.csv"),
+        "designations": read_csv(RAW / "designations.csv"),
+        "sources": read_csv(RAW / "sources.csv"),
+        "crosswalk": read_csv(RAW / "region_crosswalk.csv"),
+        "checklist": Checklist(),
     }
 
 
-def combine_nativity(parts):
-    ranks = [part["nativity"] for part in parts]
-    if not ranks:
-        return "not_applicable"
-    if all(rank in {"native", "endemic"} for rank in ranks):
-        return "endemic" if all(rank == "endemic" for rank in ranks) else "native"
-    if any(rank in {"introduced", "not_native", "cultivated"} for rank in ranks) and any(
-        rank in {"native", "endemic"} for rank in ranks
-    ):
-        return "mixed"
-    if any(rank == "cultivated" for rank in ranks):
-        return "cultivated"
-    if any(rank in {"introduced", "not_native"} for rank in ranks):
-        return "not_native"
-    return "unresolved"
+def compute(raw):
+    checklist, crosswalk = raw["checklist"], Crosswalk(raw["crosswalk"])
+    sources = {s["source_id"]: s for s in raw["sources"]}
+    names = {c["country_code"]: c["country"] for c in raw["countries"]}
+    records, taxa, evidence = [], {}, []
 
-
-def wiki_country(name: str) -> str:
-    return "https://en.wikipedia.org/wiki/" + urllib.parse.quote(name.replace(" ", "_"))
-
-
-def main():
-    iso = json.loads((DATA / "iso.json").read_text())
-    tdwg = json.loads((DATA / "tdwg-level3.geojson").read_text())
-    tdwg_index, unmatched = build_tdwg_index(tdwg, iso)
-    if unmatched:
-        print("Unmatched TDWG regions:", unmatched)
-
-    cache = load_cache()
-    by_iso = {row["iso3"]: row for row in RECORDS}
-    plants_by_iso = {}
-    for plant in PLANTS:
-        plants_by_iso.setdefault(plant["iso3"], []).append(plant)
-    iso_names = {row["alpha-3"]: row["name"] for row in iso}
+    for row in raw["designations"]:
+        country = row["country_code"]
+        source = sources[row["source_id"]]
+        matched = accepted = None
+        rec = {f[0]: row.get(f[0], "") for f in DESIGNATION_FIELDS}
+        rec.update(country=names[country], source_title=source["title"], evidence_type=source["evidence_type"],
+                   supporting_source_ids=split(row["supporting_source_ids"]))
+        if row["taxon_rank"] in UNRESOLVABLE_RANKS:
+            rec.update(assess_unlisted(row))
+        else:
+            matched, accepted = checklist.match(row["scientific_name"], row["name_authority_hint"])
+            tid = accepted["plant_name_id"]
+            taxa[tid] = accepted
+            rec.update(matched_name=full_name(matched), matched_status=matched["taxon_status"],
+                       accepted_taxon=accepted["taxon_name"], taxonomic_authority=accepted["taxon_authors"],
+                       wcvp_id=tid, family=accepted["family"], powo_url=powo(accepted),
+                       wcvp_range=accepted["geographic_area"])
+            rec.update(assess(checklist, crosswalk, accepted, country, names[country]))
+            dist = defaultdict(list)
+            for d in checklist.distribution.get(tid, []):
+                dist[d["area_code_l3"]].append(d)
+            for code, relation in sorted(crosswalk.regions[country].items()):
+                for d in dist.get(code) or [{}]:
+                    evidence.append({
+                        "record_id": row["record_id"], "wcvp_id": tid, "plant_locality_id": d.get("plant_locality_id", ""),
+                        "region_code": code, "region_name": crosswalk.names[code], "relation": relation,
+                        "introduced": d.get("introduced", ""), "extinct": d.get("extinct", ""),
+                        "location_doubtful": d.get("location_doubtful", ""),
+                        "used": bool(d) and relation != "excluded" and d["location_doubtful"] == "0"
+                        and (rec["evidence_here"] != "native" or d["introduced"] == "0"),
+                    })
+        rec["taxonomic_interpretation"] = interpretation(row, matched, accepted)
+        if row["alternative_taxon"]:
+            _, alt = checklist.match(row["alternative_taxon"])
+            taxa[alt["plant_name_id"]] = alt
+            rec["alternative_nativity"] = assess(checklist, crosswalk, alt, country, names[country])["nativity_status"]
+        records.append(rec)
 
     countries = []
-    targets = sorted(UN_MEMBERS | EXTRA_POLITIES)
-    for iso3 in targets:
-        if iso3 in by_iso:
-            row = dict(by_iso[iso3])
-        elif iso3 in NONE_OR_POPULAR:
-            status, popular, notes = NONE_OR_POPULAR[iso3]
-            row = {
-                "iso3": iso3,
-                "name": COMMON_NAMES.get(iso3, iso_names.get(iso3, iso3)),
-                "status": status,
-                "flowers": [],
-                "adopted": None,
-                "source": {
-                    "title": "Lim, Tan & Tan, Official Biological Emblems of the World (NUS, 2013), Appendix 2",
-                    "url": "https://www.science.nus.edu.sg/wp-content/uploads/sites/11/2024/02/bioemblems_world.pdf",
-                    "kind": "scholarly compilation of government replies",
-                },
-                "notes": notes,
-                "wikipedia": None,
-                "popular": None,
-            }
-            if popular:
-                row["popular"] = {
-                    "common": popular[0],
-                    "scientific": popular[1],
-                    "rank": popular[2],
-                }
-        else:
-            row = {
-                "iso3": iso3,
-                "name": COMMON_NAMES.get(iso3, iso_names.get(iso3, iso3)),
-                "status": "unconfirmed",
-                "flowers": [],
-                "adopted": None,
-                "source": None,
-                "notes": "Not resolved in this release.",
-                "wikipedia": None,
-                "popular": None,
-            }
+    for row in raw["countries"]:
+        code = row["country_code"]
+        official = [r for r in records if r["country_code"] == code and r["official_status"] == "official"]
+        bases = {r["designation_basis"] for r in official}
+        c = {f[0]: row.get(f[0], "") for f in COUNTRY_FIELDS}
+        c.update(
+            official_status="official" if official else row["recorded_status"],
+            evidence_type=sources[row["source_id"]]["evidence_type"],
+            supporting_source_ids=split(row["supporting_source_ids"]),
+            official_designations=len({r["designation_id"] for r in official}),
+            official_records=len(official),
+            has_official_flower=any(r["designation_type"] == "flower" for r in official),
+            strongest_basis=next((b for b in BASIS_ORDER if b in bases), ""),
+            official_emblems=[f"{r['plant_name']} ({r['accepted_taxon'] or r['scientific_name']})" for r in official],
+            country_nativity=combine(r["nativity_status"] for r in official),
+            mixed_basis=mixed_basis(official),
+            botanical_regions=sorted(crosswalk.of(code)),
+        )
+        countries.append(c)
 
-        assessed = []
-        for item in row["flowers"]:
-            result = assess_taxon(
-                item["scientific"], item["rank"], iso3, tdwg_index, cache
-            )
-            assessed.append({**item, "kind": "flower" if row["status"] != "national_plant" else "plant", **result})
-        row["flowers"] = assessed
+    taxa_rows = []
+    for tid, t in sorted(taxa.items(), key=lambda item: item[1]["taxon_name"]):
+        syn = sorted({full_name(s) for s in checklist.synonyms.get(tid, [])})
+        taxa_rows.append({"wcvp_id": tid, "accepted_taxon": t["taxon_name"], "taxonomic_authority": t["taxon_authors"],
+                          "first_published": t["first_published"].strip("()"), "wcvp_rank": t["taxon_rank"],
+                          "wcvp_status": t["taxon_status"], "family": t["family"], "hybrid_formula": t["hybrid_formula"],
+                          "ipni_id": t["ipni_id"], "powo_url": powo(t), "synonym_count": len(syn), "synonyms": syn})
 
-        plants = []
-        for item in plants_by_iso.get(iso3, []):
-            result = assess_taxon(
-                item["scientific"], item["rank"], iso3, tdwg_index, cache
-            )
-            plants.append({**item, **result})
-        row["plants"] = plants
-
-        official_emblems = []
-        if row["status"] in {"official", "national_plant"} and assessed:
-            official_emblems.extend(assessed)
-        official_emblems.extend(plants)
-        row["emblems"] = official_emblems
-        row["nativity"] = combine_nativity(official_emblems)
-        row["flower_status"] = row["status"]
-        row["flower_status_label"] = FLOWER_STATUS_LABEL[row["status"]]
-        if plants or row["status"] in {"official", "national_plant"}:
-            row["status"] = "official"
-
-        if row.get("popular"):
-            popular = row["popular"]
-            row["popular"] = {
-                **popular,
-                **assess_taxon(
-                    popular["scientific"], popular["rank"], iso3, tdwg_index, cache
-                ),
-            }
-
-        row["status_label"] = STATUS_LABEL[row["status"]]
-        row["wikipedia_country"] = wiki_country(row["name"])
-        if row.get("wikipedia") and "wikipedia.org" not in row["wikipedia"]:
-            row["wikipedia"] = None
-        countries.append(row)
-        save_cache(cache)
-        print(iso3, row["status"], row["nativity"], flush=True)
-
+    official = [r for r in records if r["official_status"] == "official"]
+    tally = lambda rows, field, vocab: {k: sum(r[field] == k for r in rows) for k in VOCAB[vocab]}
     summary = {
         "countries": len(countries),
-        "official": sum(1 for c in countries if c["status"] == "official"),
-        "official_flowers": sum(1 for c in countries if c.get("flower_status") == "official"),
-        "national_plant": sum(1 for c in countries if c.get("flower_status") == "national_plant"),
-        "none": sum(1 for c in countries if c["status"] == "none"),
-        "unconfirmed": sum(1 for c in countries if c["status"] == "unconfirmed"),
-        "public_vote": sum(1 for c in countries if c["status"] == "public_vote"),
-        "conflicting": sum(1 for c in countries if c["status"] == "conflicting"),
-        "widely_cited": sum(1 for c in countries if c["status"] == "widely_cited"),
-        "official_native": sum(
-            1
-            for c in countries
-            if c["status"] == "official" and c["nativity"] in {"native", "endemic"}
-        ),
-        "official_not_native": sum(
-            1
-            for c in countries
-            if c["status"] == "official"
-            and c["nativity"] in {"not_native", "cultivated", "mixed"}
-        ),
-        "associated": sum(
-            1
-            for c in countries
-            if c.get("flower_status") != "official" and c.get("popular")
-        ),
-        "trees": sum(1 for c in countries if any(p["kind"] == "tree" for p in c.get("plants", []))),
+        "entity_type": tally(countries, "entity_type", "entity_type"),
+        "official_status": tally(countries, "official_status", "official_status"),
+        "country_nativity": tally(countries, "country_nativity", "country_nativity"),
+        "mixed_basis": tally(countries, "mixed_basis", "mixed_basis"),
+        "countries_with_official_flower": sum(c["has_official_flower"] for c in countries),
+        "official_designations": len({r["designation_id"] for r in official}),
+        "official_records": len(official),
+        "other_records": len(records) - len(official),
+        "record_nativity": tally(official, "nativity_status", "nativity_status"),
+        "record_basis": tally(official, "designation_basis", "designation_basis"),
+        "record_type": tally(official, "designation_type", "designation_type"),
+        "countries_reported_by_lim_only": sum(c["strongest_basis"] == "unspecified" for c in countries),
+        "genus_records": sum(r["taxon_rank"] == "genus" for r in official),
+        "shared_region_records": sum(r["shared_region_only"] for r in official),
     }
+    return {"release": raw["release"], "summary": summary,
+            "countries": countries, "designations": records, "taxa": taxa_rows, "evidence": evidence,
+            "sources": raw["sources"], "crosswalk": raw["crosswalk"]}
 
-    atlas = {
-        "title": "National Plants Atlas",
-        "generated": time.strftime("%Y-%m-%d"),
-        "nativity_source": {
-            "title": "World Checklist of Vascular Plants, via GBIF",
-            "url": "https://doi.org/10.15468/6h8ucr",
-            "note": "WCVP is the taxonomic backbone of Kew's Plants of the World Online. A taxon is treated as native when the checklist lists it as native in a botanical country that falls inside the political country.",
-        },
-        "summary": summary,
-        "countries": countries,
-    }
-    (DATA / "atlas.json").write_text(json.dumps(atlas, indent=2))
-    print(json.dumps(summary, indent=2))
+
+def cell(value):
+    if value is None:
+        return ""
+    if isinstance(value, bool):
+        return "true" if value else "false"
+    return SEP.join(value) if isinstance(value, list) else value
+
+
+def to_csv(rows, fields):
+    buffer = io.StringIO()
+    writer = csv.writer(buffer, lineterminator="\n")
+    writer.writerow(fields)
+    writer.writerows([cell(row[f]) for f in fields] for row in rows)
+    return buffer.getvalue()
+
+
+def to_json(obj):
+    return json.dumps(obj, ensure_ascii=False, indent=1) + "\n"
+
+
+def render(result):
+    keys = dict(zip(TABLES, ["countries", "designations", "taxa", "evidence"]))
+    files = {path: to_csv(result[keys[path]], [f[0] for f in fields]) for path, (_, fields) in TABLES.items()}
+    files["data/processed/data_dictionary.csv"] = to_csv(
+        [{"table": path, "field": f, "layer": layer, "type": kind, "required": req, "definition": text}
+         for path, (_, fields) in TABLES.items() for f, layer, kind, req, text in fields],
+        ["table", "field", "layer", "type", "required", "definition"])
+    files["data/processed/summary.json"] = to_json(result["summary"])
+    files["data/processed/atlas.json"] = to_json({
+        **{k: result[k] for k in ("release", "summary", "countries", "designations", "taxa", "sources")},
+        "vocabularies": VOCAB, "rule_labels": RULE_TEXT})
+    files.update(build_docs(result))
+    return files
+
+
+def main(argv):
+    files = render(compute(load()))
+    files["data/processed/countries.geojson"] = lighten(read_json(RAW / "geo" / "countries.geojson"))
+    if "--check" in argv:
+        stale = [p for p, text in files.items() if not (ROOT / p).exists() or (ROOT / p).read_text(encoding="utf-8") != text]
+        if stale:
+            sys.exit("Out of date: " + ", ".join(stale))
+        print(f"All {len(files)} generated files match a fresh build.")
+        return
+    for path, text in files.items():
+        (ROOT / path).parent.mkdir(parents=True, exist_ok=True)
+        (ROOT / path).write_text(text, encoding="utf-8")
+    print(json.dumps(json.loads(files["data/processed/summary.json"]), indent=1))
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1:])

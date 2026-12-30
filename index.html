@@ -3,95 +3,59 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>National Plants Atlas</title>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <link rel="stylesheet" href="styles.css">
+  <title>Overview · National Plants Atlas</title>
+  <meta name="description" content="A sourced atlas of national flowers, trees and other plant emblems, and whether each plant is native to the country it represents.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=18">
 </head>
 <body>
-  <header class="hero">
-    <p class="kicker">A sourced atlas</p>
-    <h1>National plants, including the flowers, and whether they grow wild at home</h1>
-    <p class="lede">
-      Countries name flowers, trees, and other plants as emblems. This atlas separates
-      official designations from popular claims, then checks each plant’s native range
-      against Kew’s World Checklist of Vascular Plants.
-    </p>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <div class="brand-row">
+        <a class="brand" href="index.html">National Plants Atlas<span>Official plant emblems and whether they are native</span></a>
+        <p class="version">Version 2.0.0 · 30 December 2026</p>
+      </div>
+      <nav class="tabs" aria-label="Main">
+        <a href="index.html" aria-current="page">Overview</a>
+        <a href="map.html">Map</a>
+        <a href="cases.html">Case studies</a>
+        <a href="findings.html">Findings</a>
+        <a href="methodology.html">Methods</a>
+        <a href="data.html">Data</a>
+        <a href="references.html">References</a>
+      </nav>
+    </div>
   </header>
 
-  <section class="findings" id="findings" aria-label="Main findings"></section>
-
-  <section class="workspace">
-    <div class="map-wrap">
-      <div id="map" role="application" aria-label="World map of national plants"></div>
-      <div class="legend" id="legend"></div>
-    </div>
-    <aside class="panel" id="panel">
-      <label class="finder" for="country-select">Find a country
-        <select id="country-select">
-          <option value="">Choose a country</option>
-        </select>
-      </label>
-      <div id="panel-body">
-        <p class="panel-empty">Hover or click a country, or choose one above, to see its flowers, trees, and other plant emblems, with native status and sources.</p>
+  <main class="wrap" id="content">
+    <div class="page-head">
+      <h1>Do national plant emblems grow wild at home?</h1>
+      <p>This atlas keeps two questions apart. Has a government designated the plant? Is the plant native to that country? Records whose only source read is Lim et al. (2013) are marked as reported official, not independently verified.</p>
+      <div class="actions">
+        <a class="button" href="map.html">Open the map</a>
+        <a class="button ghost" href="findings.html">Read the findings</a>
       </div>
-    </aside>
-  </section>
-
-  <section class="notes">
-    <h2>How to read the map</h2>
-    <div class="note-grid">
-      <article>
-        <h3>Official is a narrow word</h3>
-        <p>
-          A plant is marked official only when a constitution, statute, decree,
-          or government page names it. A public vote, a tourism page, or a repeated
-          internet list is shown separately. Flowers stay in the atlas beside trees,
-          fruits, and other national plants.
-        </p>
-      </article>
-      <article>
-        <h3>Native means wild origin</h3>
-        <p>
-          Nativity follows Kew’s World Checklist, the backbone of Plants of the World Online.
-          A species is native when the checklist records it as native in that country, and introduced when the checklist records it only as introduced.
-          A cultivated hybrid or garden class, such as Singapore’s Vanda Miss Joaquim, is scored as cultivated rather than wild-native.
-          A genus-level emblem, such as Canada’s maple or the United States oak, is native if the checklist records at least one species of that genus as native in the country.
-          A country is mixed when some official emblems are native and others are not.
-        </p>
-      </article>
-      <article>
-        <h3>Three corrections</h3>
-        <p>
-          The Netherlands has no official national flower; the tulip is a commercial emblem
-          and is not native there. Tulips originated in the mountains of Central Asia and neighbouring regions, including the Tian Shan.
-          Singapore’s Vanda Miss Joaquim is an official hybrid. Bhutan’s blue poppy is native to the eastern Himalaya, and is not confined to Bhutan.
-        </p>
-      </article>
-      <article>
-        <h3>Why Wikipedia lists more</h3>
-        <p>
-          Wikipedia’s list of national flowers names a flower for many countries this atlas does not mark official.
-          Some of those entries are public votes, cultural emblems, or uncited claims. Japan and Vietnam appear
-          both as national flowers and, later on the same page, as countries with no official flower.
-          The list is also behind later law: Mongolia named the ber tsetseg in 2014, and Paraguay named the mbokajá flower in 2024,
-          while Wikipedia still gives Paraguay the mburucuyá.
-        </p>
-      </article>
     </div>
-    <p class="sources">
-      Designation baseline: Lim, Tan and Tan,
-      <a href="https://www.science.nus.edu.sg/wp-content/uploads/sites/11/2024/02/bioemblems_world.pdf">Official Biological Emblems of the World</a>
-      (National University of Singapore, 2013), updated where a later statute, decree, or agency page was checked.
-      Nativity: World Checklist of Vascular Plants via GBIF.
-      Plant emblems other than flowers follow the same 2013 compilation, updated for
-      Canada’s maple proclamation, the United States oak statute, Paraguay’s lapacho and mbokajá laws,
-      and Portugal’s cork-oak resolution.
-      Wikipedia’s lists of national flowers and national trees were compared with this atlas and were not used as the authority for a designation.
-      Wikipedia links are for further reading.
-    </p>
-  </section>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="app.js?v=10"></script>
+    <section aria-labelledby="findings-title">
+      <h2 id="findings-title" class="sr-only">Headline findings</h2>
+      <div class="stats" id="stats"></div>
+      <aside class="caveat" id="caveat" aria-label="What official means" hidden></aside>
+      <div class="bars" id="bars"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="wrap">National Plants Atlas · <a href="methodology.html">Methods</a> · <a href="references.html">References</a> · <a href="references.html#cite">Cite the dataset</a></div></footer>
+  <script>
+    const hash = location.hash;
+    if (hash === "#atlas" || hash.startsWith("#country=")) location.replace("map.html" + hash);
+    else if (hash === "#cases" || hash === "#misconceptions") location.replace("cases.html");
+    else if (hash === "#data") location.replace("data.html");
+    else if (hash === "#cite" || hash === "#sources" || hash === "#references") location.replace("references.html" + (hash === "#cite" ? "#cite" : ""));
+  </script>
+  <script src="app.js?v=18"></script>
 </body>
 </html>

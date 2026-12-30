@@ -1,0 +1,475 @@
+record_id,wcvp_id,plant_locality_id,region_code,region_name,relation,introduced,extinct,location_doubtful,used
+AFG-01-1,289394,1461680,AFG,Afghanistan,within,0,0,0,true
+ALB-01-1,2561554,2221958,ALB,Albania,within,0,0,0,true
+AND-01-1,282063,350334,SPA,Spain,shared,0,0,0,true
+ARE-01-1,2518741,2658832,GST,Gulf States,shared,0,0,0,true
+ARG-01-1,2800831,2164738,AGE,Argentina Northeast,within,0,0,0,true
+ARG-01-1,2800831,,AGS,Argentina South,within,,,,false
+ARG-01-1,2800831,2164739,AGW,Argentina Northwest,within,0,0,0,true
+ARG-02-1,2800831,2164738,AGE,Argentina Northeast,within,0,0,0,true
+ARG-02-1,2800831,,AGS,Argentina South,within,,,,false
+ARG-02-1,2800831,2164739,AGW,Argentina Northwest,within,0,0,0,true
+ARM-01-1,2357448,4629391,TCS,Transcaucasus,shared,0,0,0,true
+ATG-01-1,293917,337665,LEE,Leeward Is.,shared,0,0,0,true
+ATG-02-1,219669,756022,LEE,Leeward Is.,shared,1,0,0,true
+ATG-03-1,2431442,2543499,LEE,Leeward Is.,shared,0,0,0,true
+AUS-01-1,2613563,,MAQ,Macquarie Is.,within,,,,false
+AUS-01-1,2613563,,NFK,Norfolk Is.,excluded,,,,false
+AUS-01-1,2613563,2005884,NSW,New South Wales,within,0,0,0,true
+AUS-01-1,2613563,,NTA,Northern Territory,within,,,,false
+AUS-01-1,2613563,,QLD,Queensland,within,,,,false
+AUS-01-1,2613563,2005885,SOA,South Australia,within,0,0,0,true
+AUS-01-1,2613563,2005886,TAS,Tasmania,within,1,0,0,false
+AUS-01-1,2613563,2005887,VIC,Victoria,within,0,0,0,true
+AUS-01-1,2613563,2005888,WAU,Western Australia,within,1,0,0,false
+AUT-01-1,3090481,3746104,AUT,Austria,shared,0,0,0,true
+BEL-01-1,2561554,2221946,BGM,Belgium,shared,0,0,0,true
+BGD-01-1,2384389,2292698,BAN,Bangladesh,within,0,0,0,true
+BGD-02-1,2653982,2037982,BAN,Bangladesh,within,1,0,0,true
+BGR-01-1,2968261,,BUL,Bulgaria,within,,,,false
+BHS-01-1,318412,390871,BAH,Bahamas,within,0,0,0,true
+BHS-02-1,2833814,2193361,BAH,Bahamas,within,0,0,0,true
+BIH-01-1,280720,404211,YUG,NW. Balkan Pen.,shared,0,0,0,true
+BLZ-01-1,165818,193894,BLZ,Belize,within,0,0,0,true
+BLZ-02-1,2601504,2291160,BLZ,Belize,within,0,0,0,true
+BOL-01-1,2696601,2073781,BOL,Bolivia,within,0,0,0,true
+BOL-02-1,248570,515215,BOL,Bolivia,within,0,0,0,true
+BRA-01-1,3010130,,BZC,Brazil West-Central,within,,,,false
+BRA-01-1,3010130,2840315,BZE,Brazil Northeast,within,0,0,0,true
+BRA-01-1,3010130,2840316,BZL,Brazil Southeast,within,0,0,0,true
+BRA-01-1,3010130,,BZN,Brazil North,within,,,,false
+BRA-01-1,3010130,,BZS,Brazil South,within,,,,false
+BRA-02-1,317139,,BZC,Brazil West-Central,within,,,,false
+BRA-02-1,317139,494588,BZE,Brazil Northeast,within,0,0,0,true
+BRA-02-1,317139,494589,BZL,Brazil Southeast,within,0,0,0,true
+BRA-02-1,317139,,BZN,Brazil North,within,,,,false
+BRA-02-1,317139,494590,BZS,Brazil South,within,0,0,0,true
+BRB-01-1,2690052,2068186,WIN,Windward Is.,shared,1,0,0,true
+BRN-01-1,2768341,2138398,BOR,Borneo,shared,0,0,0,true
+BTN-01-1,3245496,4479291,EHM,East Himalaya,shared,0,0,0,true
+BTN-02-1,383261,,EHM,East Himalaya,shared,,,,false
+CAN-01-1,2615354,4699957,ABT,Alberta,within,0,0,0,true
+CAN-01-1,2615354,4699958,BRC,British Columbia,within,0,0,0,true
+CAN-01-1,2615354,4699961,LAB,Labrador,within,0,0,0,true
+CAN-01-1,2615354,4948482,MAN,Manitoba,within,0,0,0,true
+CAN-01-1,2615354,4948483,NBR,New Brunswick,within,0,0,0,true
+CAN-01-1,2615354,4699963,NFL,Newfoundland,shared,0,0,0,true
+CAN-01-1,2615354,4699964,NSC,Nova Scotia,within,0,0,0,true
+CAN-01-1,2615354,,NUN,Nunavut,within,,,,false
+CAN-01-1,2615354,4948481,NWT,Northwest Territories,within,0,0,0,true
+CAN-01-1,2615354,4699965,ONT,Ontario,within,0,0,0,true
+CAN-01-1,2615354,4948484,PEI,Prince Edward I.,within,0,0,0,true
+CAN-01-1,2615354,4699967,QUE,Québec,within,0,0,0,true
+CAN-01-1,2615354,4699959,SAS,Saskatchewan,within,0,0,0,true
+CAN-01-1,2615354,4699956,YUK,Yukon,within,0,0,0,true
+CHE-01-1,3090481,3746098,SWI,Switzerland,within,0,0,0,true
+CHL-01-1,280757,376146,CLC,Chile Central,within,0,0,0,true
+CHL-01-1,280757,,CLN,Chile North,within,,,,false
+CHL-01-1,280757,376147,CLS,Chile South,within,0,0,0,true
+CHL-01-1,280757,,DSV,Desventurados Is.,within,,,,false
+CHL-01-1,280757,,EAS,Easter Is.,within,,,,false
+CHL-01-1,280757,,JNF,Juan Fernández Is.,within,,,,false
+CHN-01-1,518946,1517371,CHC,China South-Central,within,0,0,0,true
+CHN-01-1,518946,,CHH,Hainan,within,,,,false
+CHN-01-1,518946,1517372,CHI,Inner Mongolia,within,0,0,0,true
+CHN-01-1,518946,1517373,CHM,Manchuria,within,0,0,0,true
+CHN-01-1,518946,1517374,CHN,China North-Central,within,0,0,0,true
+CHN-01-1,518946,1517375,CHQ,Qinghai,within,0,0,0,true
+CHN-01-1,518946,1517376,CHS,China Southeast,shared,0,0,0,true
+CHN-01-1,518946,1517377,CHT,Tibet,within,0,0,0,true
+CHN-01-1,518946,1517378,CHX,Xinjiang,within,0,0,0,true
+CHN-01-1,518946,,SCS,South China Sea,excluded,,,,false
+COL-01-1,36144,14138,CLM,Colombia,within,0,0,0,true
+COL-01-1,36144,,CPI,Central American Pacific Is.,shared,,,,false
+COL-01-1,36144,,SWC,Southwest Caribbean,shared,,,,false
+COL-02-1,37270,14684,CLM,Colombia,within,0,0,0,true
+COL-02-1,37270,,CPI,Central American Pacific Is.,shared,,,,false
+COL-02-1,37270,,SWC,Southwest Caribbean,shared,,,,false
+COM-01-1,2695745,4503291,COM,Comoros,shared,1,0,0,true
+CRI-01-1,247368,327049,COS,Costa Rica,within,0,0,0,true
+CRI-01-1,247368,,CPI,Central American Pacific Is.,shared,,,,false
+CRI-02-1,2789590,2155339,COS,Costa Rica,within,0,0,0,true
+CRI-02-1,2789590,,CPI,Central American Pacific Is.,shared,,,,false
+CUB-01-1,248115,762867,CUB,Cuba,within,1,0,0,true
+CUB-02-1,180149,201898,CUB,Cuba,within,0,0,0,true
+CYP-01-1,2749737,2121401,CYP,Cyprus,within,0,0,0,true
+CYP-02-1,171545,72216,CYP,Cyprus,within,0,0,0,true
+CZE-01-1,2518358,4677470,CZE,Czechia-Slovakia,shared,0,0,0,true
+DEU-01-1,2926089,3340370,GER,Germany,within,1,0,0,true
+DMA-01-1,2535693,2383283,WIN,Windward Is.,shared,0,0,0,true
+DNK-01-1,3112766,4832458,DEN,Denmark,within,0,0,0,true
+DOM-01-1,3000226,2532892,DOM,Dominican Republic,within,0,0,0,true
+DOM-02-1,2601502,2395990,DOM,Dominican Republic,within,0,0,0,true
+ECU-01-1,3036983,3364399,ECU,Ecuador,within,0,0,0,true
+ECU-01-1,3036983,,GAL,Galápagos,within,,,,false
+ECU-02-1,40538,1404951,ECU,Ecuador,within,0,0,0,true
+ECU-02-1,40538,1404952,GAL,Galápagos,within,1,0,0,false
+EGY-01-1,2384395,2301024,EGY,Egypt,within,0,0,0,true
+EGY-01-1,2384395,,SIN,Sinai,within,,,,false
+ESP-01-1,2764005,,BAL,Baleares,within,,,,false
+ESP-01-1,2764005,,CNY,Canary Is.,within,,,,false
+ESP-01-1,2764005,,MOR,Morocco,excluded,,,,false
+ESP-01-1,2764005,2134907,SPA,Spain,shared,1,0,0,true
+EST-01-1,2926089,3340383,BLT,Baltic States,shared,1,0,0,true
+ETH-01-1,215527,,ETH,Ethiopia,within,,,,false
+FIN-01-1,303076,343627,FIN,Finland,within,0,0,0,true
+FIN-02-1,21582,103518,FIN,Finland,within,0,0,0,true
+FJI-01-1,3019202,3348701,FIJ,Fiji,within,0,0,0,true
+GAB-01-1,200996,215029,GAB,Gabon,within,0,0,0,true
+GIN-01-1,3053094,3382085,GUI,Guinea,within,0,0,0,true
+GMB-01-1,2707382,2318906,GAM,Gambia,within,1,0,0,true
+GRC-01-1,2349094,2322176,EAI,East Aegean Is.,within,0,0,0,true
+GRC-01-1,2349094,2221749,GRC,Greece,within,0,0,0,true
+GRC-01-1,2349094,2221747,KRI,Kriti,within,0,0,0,true
+GRC-02-1,355240,1474157,EAI,East Aegean Is.,within,0,0,0,true
+GRC-02-1,355240,1474103,GRC,Greece,within,0,0,0,true
+GRC-02-1,355240,1474105,KRI,Kriti,within,0,0,0,true
+GRD-01-1,2680754,2401200,WIN,Windward Is.,shared,1,0,0,true
+GRD-01-2,2680780,,WIN,Windward Is.,shared,,,,false
+GRD-02-1,2500629,,WIN,Windward Is.,shared,,,,false
+GTM-01-1,115832,576382,GUA,Guatemala,within,0,0,0,true
+GTM-02-1,2707382,2081721,GUA,Guatemala,within,0,0,0,true
+GUY-01-1,2451996,2446391,GUY,Guyana,within,0,0,0,true
+HND-01-1,178329,200980,HON,Honduras,within,0,0,0,true
+HND-01-1,178329,,SWC,Southwest Caribbean,shared,,,,false
+HND-02-1,380206,541775,HON,Honduras,within,0,0,0,true
+HND-02-1,380206,,SWC,Southwest Caribbean,shared,,,,false
+HRV-01-1,321867,393408,YUG,NW. Balkan Pen.,shared,0,0,0,true
+HTI-01-1,2849448,4981085,HAI,Haiti,within,0,0,0,true
+HUN-01-1,289394,,HUN,Hungary,within,,,,false
+IDN-01-1,351647,,BOR,Borneo,shared,,,,false
+IDN-01-1,351647,501714,JAW,Jawa,within,1,0,0,true
+IDN-01-1,351647,,LSI,Lesser Sunda Is.,shared,,,,false
+IDN-01-1,351647,,MOL,Maluku,within,,,,false
+IDN-01-1,351647,,NWG,New Guinea,shared,,,,false
+IDN-01-1,351647,,SUL,Sulawesi,within,,,,false
+IDN-01-1,351647,,SUM,Sumatera,within,,,,false
+IDN-02-1,151132,182875,BOR,Borneo,shared,0,0,0,true
+IDN-02-1,151132,182876,JAW,Jawa,within,0,0,0,true
+IDN-02-1,151132,182877,LSI,Lesser Sunda Is.,shared,0,0,0,true
+IDN-02-1,151132,182878,MOL,Maluku,within,0,0,0,true
+IDN-02-1,151132,182883,NWG,New Guinea,shared,0,0,0,true
+IDN-02-1,151132,182880,SUL,Sulawesi,within,0,0,0,true
+IDN-02-1,151132,182881,SUM,Sumatera,within,0,0,0,true
+IDN-03-1,2869157,2201647,BOR,Borneo,shared,0,0,0,true
+IDN-03-1,2869157,,JAW,Jawa,within,,,,false
+IDN-03-1,2869157,,LSI,Lesser Sunda Is.,shared,,,,false
+IDN-03-1,2869157,,MOL,Maluku,within,,,,false
+IDN-03-1,2869157,,NWG,New Guinea,shared,,,,false
+IDN-03-1,2869157,,SUL,Sulawesi,within,,,,false
+IDN-03-1,2869157,2201648,SUM,Sumatera,within,0,0,0,true
+IND-01-1,2362842,2361704,AND,Andaman Is.,within,1,0,0,false
+IND-01-1,2362842,2325918,ASS,Assam,within,0,0,0,true
+IND-01-1,2362842,4190104,EHM,East Himalaya,shared,0,0,0,true
+IND-01-1,2362842,2328725,IND,India,within,1,0,0,false
+IND-01-1,2362842,2366974,LDV,Laccadive Is.,within,1,0,0,false
+IND-01-1,2362842,2361705,NCB,Nicobar Is.,within,1,0,0,false
+IND-01-1,2362842,,WHM,West Himalaya,within,,,,false
+IND-02-1,2809652,2326841,AND,Andaman Is.,within,1,0,0,false
+IND-02-1,2809652,4452045,ASS,Assam,within,0,0,0,true
+IND-02-1,2809652,2171645,EHM,East Himalaya,shared,0,0,0,true
+IND-02-1,2809652,2171646,IND,India,within,0,0,0,true
+IND-02-1,2809652,2366971,LDV,Laccadive Is.,within,0,0,0,true
+IND-02-1,2809652,4958997,NCB,Nicobar Is.,within,1,0,0,false
+IND-02-1,2809652,,WHM,West Himalaya,within,,,,false
+IND-03-1,2384945,,AND,Andaman Is.,within,,,,false
+IND-03-1,2384945,4191626,ASS,Assam,within,0,0,0,true
+IND-03-1,2384945,2273285,EHM,East Himalaya,shared,0,0,0,true
+IND-03-1,2384945,2273288,IND,India,within,0,0,0,true
+IND-03-1,2384945,,LDV,Laccadive Is.,within,,,,false
+IND-03-1,2384945,,NCB,Nicobar Is.,within,,,,false
+IND-03-1,2384945,4465006,WHM,West Himalaya,within,0,0,0,true
+IRN-01-1,2377671,4634714,IRN,Iran,within,0,0,0,true
+IRN-02-1,2968261,,IRN,Iran,within,,,,false
+IRQ-01-1,2964569,4777689,IRQ,Iraq,within,0,0,0,true
+ISL-01-1,2948071,2666067,ICE,Iceland,within,0,0,0,true
+ISR-01-1,2638132,2213340,PAL,Palestine,shared,0,0,0,true
+ITA-01-1,2646748,2032620,ITA,Italy,shared,0,0,0,true
+ITA-01-1,2646748,,SAR,Sardegna,within,,,,false
+ITA-01-1,2646748,2032622,SIC,Sicilia,shared,0,0,0,true
+JAM-01-1,2833809,2193340,JAM,Jamaica,within,0,0,0,true
+JAM-02-1,2677575,2423703,JAM,Jamaica,within,1,0,0,true
+JAM-03-1,2849813,2197800,JAM,Jamaica,within,0,0,0,true
+JOR-01-1,322175,394982,PAL,Palestine,shared,0,0,0,true
+JPN-01-1,2958711,4777143,JAP,Japan,within,0,0,0,true
+JPN-01-1,2958711,,KZN,Kazan-retto,within,,,,false
+JPN-01-1,2958711,,MCS,Marcus I.,within,,,,false
+JPN-01-1,2958711,4777145,NNS,Nansei-shoto,within,0,0,0,true
+JPN-01-1,2958711,,OGA,Ogasawara-shoto,within,,,,false
+KHM-01-1,3296212,4879616,CBD,Cambodia,within,0,0,0,true
+KHM-02-1,254739,,CBD,Cambodia,within,,,,false
+KHM-03-1,23006,104353,CBD,Cambodia,within,0,0,0,true
+KNA-01-1,2759139,2378641,LEE,Leeward Is.,shared,1,0,0,true
+KOR-01-1,2850597,2484310,KOR,Korea,shared,1,0,0,true
+KWT-01-1,3113503,3455563,KUW,Kuwait,within,0,0,0,true
+LAO-01-1,161516,,LAO,Laos,within,,,,false
+LBN-01-1,382698,4974742,LBS,Lebanon-Syria,shared,0,0,0,true
+LBN-02-1,2749780,2121422,LBS,Lebanon-Syria,shared,0,0,0,true
+LCA-01-1,2964569,,WIN,Windward Is.,shared,,,,false
+LCA-02-1,2829209,2189314,WIN,Windward Is.,shared,1,0,0,true
+LCA-04-1,320517,387535,WIN,Windward Is.,shared,0,0,0,true
+LKA-01-1,2384389,2666622,SRL,Sri Lanka,within,0,0,0,true
+LKA-02-1,2372320,4170916,SRL,Sri Lanka,within,0,0,0,true
+LSO-01-1,297841,340164,LES,Lesotho,within,0,0,0,true
+LTU-01-1,2527408,,BLT,Baltic States,shared,,,,false
+LUX-01-1,2964569,4777615,BGM,Belgium,shared,0,0,0,true
+LVA-01-1,3112766,3454696,BLT,Baltic States,shared,0,0,0,true
+LVA-02-1,174750,228151,BLT,Baltic States,shared,0,0,0,true
+LVA-03-1,2518181,2254925,BLT,Baltic States,shared,0,0,0,true
+MDG-01-1,426627,,MDG,Madagascar,within,,,,false
+MDG-02-1,260806,307268,MDG,Madagascar,within,0,0,0,true
+MDV-02-1,44645,237620,MDV,Maldives,within,1,0,0,true
+MEX-01-1,3133844,4792575,MXC,Mexico Central,within,0,0,0,true
+MEX-01-1,3133844,4792576,MXE,Mexico Northeast,within,0,0,0,true
+MEX-01-1,3133844,4792577,MXG,Mexico Gulf,within,0,0,0,true
+MEX-01-1,3133844,,MXI,Mexican Pacific Is.,within,,,,false
+MEX-01-1,3133844,4792578,MXN,Mexico Northwest,within,0,0,0,true
+MEX-01-1,3133844,4792579,MXS,Mexico Southwest,within,0,0,0,true
+MEX-01-1,3133844,4792580,MXT,Mexico Southeast,within,0,0,0,true
+MEX-02-1,385844,661562,MXC,Mexico Central,within,0,0,0,true
+MEX-02-1,385844,661563,MXE,Mexico Northeast,within,0,0,0,true
+MEX-02-1,385844,661564,MXG,Mexico Gulf,within,0,0,0,true
+MEX-02-1,385844,,MXI,Mexican Pacific Is.,within,,,,false
+MEX-02-1,385844,661565,MXN,Mexico Northwest,within,0,0,0,true
+MEX-02-1,385844,661566,MXS,Mexico Southwest,within,0,0,0,true
+MEX-02-1,385844,,MXT,Mexico Southeast,within,,,,false
+MKD-01-1,2561554,2221965,YUG,NW. Balkan Pen.,shared,0,0,0,true
+MLT-01-1,3046471,3375371,SIC,Sicilia,shared,0,0,0,true
+MLT-02-1,379376,540548,SIC,Sicilia,shared,0,0,0,true
+MMR-01-1,25221,,AND,Andaman Is.,excluded,,,,false
+MMR-01-1,25221,105785,MYA,Myanmar,within,0,0,0,true
+MMR-02-1,2411429,,AND,Andaman Is.,excluded,,,,false
+MMR-02-1,2411429,4870072,MYA,Myanmar,within,0,0,0,true
+MMR-03-1,2535350,,AND,Andaman Is.,excluded,,,,false
+MMR-03-1,2535350,2274722,MYA,Myanmar,within,0,0,0,true
+MMR-04-1,202018,215434,AND,Andaman Is.,excluded,1,0,0,false
+MMR-04-1,202018,215437,MYA,Myanmar,within,0,0,0,true
+MNG-01-1,3316083,4943135,MON,Mongolia,within,0,0,0,true
+MUS-01-1,3276448,4852669,MAU,Mauritius,within,0,0,0,true
+MUS-01-1,3276448,,ROD,Rodrigues,within,,,,false
+MYS-01-1,2850448,2197892,BOR,Borneo,shared,1,0,0,true
+MYS-01-1,2850448,,MLY,Malaya,shared,,,,false
+MYS-01-1,2850448,,SCS,South China Sea,excluded,,,,false
+NAM-01-1,339841,,CPV,Caprivi Strip,within,,,,false
+NAM-01-1,339841,398689,NAM,Namibia,within,0,0,0,true
+NGA-01-1,234780,282965,NGA,Nigeria,within,0,0,0,true
+NIC-01-1,161631,190227,NIC,Nicaragua,within,0,0,0,true
+NIC-01-1,161631,668042,SWC,Southwest Caribbean,shared,1,0,0,false
+NIC-02-1,32055,235155,NIC,Nicaragua,within,0,0,0,true
+NIC-02-1,32055,,SWC,Southwest Caribbean,shared,,,,false
+NLD-01-1,2922692,3339602,NET,Netherlands,within,0,0,0,true
+NLD-02-1,289394,1461639,NET,Netherlands,within,1,0,0,true
+NOR-01-1,2584394,2231939,NOR,Norway,within,0,0,0,true
+NOR-02-1,2692970,2070609,NOR,Norway,within,0,0,0,true
+NPL-01-1,2418887,2433535,NEP,Nepal,within,0,0,0,true
+NZL-01-1,2597446,,ATP,Antipodean Is.,within,,,,false
+NZL-01-1,2597446,4696589,CTM,Chatham Is.,within,0,0,0,true
+NZL-01-1,2597446,,KER,Kermadec Is.,within,,,,false
+NZL-01-1,2597446,4696590,NZN,New Zealand North,within,0,0,0,true
+NZL-01-1,2597446,4696591,NZS,New Zealand South,within,0,0,0,true
+OMN-01-1,351937,1473284,OMA,Oman,within,0,0,0,true
+PAK-01-1,351937,1473302,PAK,Pakistan,within,0,0,0,true
+PAK-02-1,382693,536615,PAK,Pakistan,within,0,0,0,true
+PAN-01-1,150358,182415,PAN,Panamá,within,0,0,0,true
+PAN-02-1,2579936,2530606,PAN,Panamá,within,0,0,0,true
+PER-01-1,2696601,2073782,PER,Peru,within,0,0,0,true
+PER-02-1,40720,115930,PER,Peru,within,1,0,0,true
+PHL-01-1,351647,,PHI,Philippines,within,,,,false
+PHL-01-1,351647,,SCS,South China Sea,excluded,,,,false
+PHL-02-1,2535590,2409733,PHI,Philippines,within,0,0,0,true
+PHL-02-1,2535590,,SCS,South China Sea,excluded,,,,false
+POL-01-1,2561554,2221950,POL,Poland,within,0,0,0,true
+PRK-01-1,117825,165089,KOR,Korea,shared,0,0,0,true
+PRT-01-1,175312,,AZO,Azores,within,,,,false
+PRT-01-1,175312,,MDR,Madeira,within,,,,false
+PRT-01-1,175312,199593,POR,Portugal,within,0,0,0,true
+PRT-01-1,175312,,SEL,Selvagens,within,,,,false
+PRT-02-1,2764005,,AZO,Azores,within,,,,false
+PRT-02-1,2764005,,MDR,Madeira,within,,,,false
+PRT-02-1,2764005,,POR,Portugal,within,,,,false
+PRT-02-1,2764005,,SEL,Selvagens,within,,,,false
+PRY-01-1,2607,572375,PAR,Paraguay,within,0,0,0,true
+PRY-02-1,317128,1469951,PAR,Paraguay,within,0,0,0,true
+PRY-02-2,318511,1470809,PAR,Paraguay,within,0,0,0,true
+PRY-03-1,2607,572375,PAR,Paraguay,within,0,0,0,true
+PRY-04-1,2607,572375,PAR,Paraguay,within,0,0,0,true
+PRY-05-1,2559649,2249578,PAR,Paraguay,within,0,0,0,true
+PSE-01-1,321924,399188,PAL,Palestine,shared,0,0,0,true
+ROU-01-1,518946,1517332,ROM,Romania,within,0,0,0,true
+RUS-01-1,3133865,4793658,ALT,Altay,within,0,0,0,true
+RUS-01-1,3133865,4793665,AMU,Amur,within,1,0,0,false
+RUS-01-1,3133865,4793641,BLT,Baltic States,excluded,1,0,0,false
+RUS-01-1,3133865,4793659,BRY,Buryatiya,within,0,0,0,true
+RUS-01-1,3133865,,CTA,Chita,within,,,,false
+RUS-01-1,3133865,4793660,IRK,Irkutsk,within,0,0,0,true
+RUS-01-1,3133865,4793666,KAM,Kamchatka,within,1,0,0,false
+RUS-01-1,3133865,4793667,KHA,Khabarovsk,within,1,0,0,false
+RUS-01-1,3133865,4793661,KRA,Krasnoyarsk,within,0,0,0,true
+RUS-01-1,3133865,4793668,KUR,Kuril Is.,within,1,0,0,false
+RUS-01-1,3133865,4793669,MAG,Magadan,within,1,0,0,false
+RUS-01-1,3133865,4793677,NCS,North Caucasus,within,0,0,0,true
+RUS-01-1,3133865,4793670,PRM,Primorye,within,1,0,0,false
+RUS-01-1,3133865,4793643,RUC,Central European Russia,within,0,0,0,true
+RUS-01-1,3133865,4793644,RUE,East European Russia,within,0,0,0,true
+RUS-01-1,3133865,4793645,RUN,North European Russia,within,1,0,0,false
+RUS-01-1,3133865,4793646,RUS,South European Russia,within,0,0,0,true
+RUS-01-1,3133865,4793647,RUW,Northwest European Russia,within,0,0,0,true
+RUS-01-1,3133865,4793671,SAK,Sakhalin,within,1,0,0,false
+RUS-01-1,3133865,4793662,TVA,Tuva,within,0,0,0,true
+RUS-01-1,3133865,4793663,WSB,West Siberia,within,0,0,0,true
+RUS-01-1,3133865,4793664,YAK,Yakutiya,within,0,0,0,true
+SAU-01-1,351900,518909,SAU,Saudi Arabia,within,0,0,0,true
+SEN-01-1,2621129,4700915,SEN,Senegal,within,0,0,0,true
+SLV-01-1,291761,524797,ELS,El Salvador,within,1,0,0,true
+SLV-02-1,2375220,2480778,ELS,El Salvador,within,0,0,0,true
+SLV-03-1,318853,390508,ELS,El Salvador,within,0,0,0,true
+SRB-01-1,2422130,2277942,YUG,NW. Balkan Pen.,shared,0,0,0,true
+SUR-01-1,103356,,SUR,Suriname,within,,,,false
+SVK-01-1,2518358,4677470,CZE,Czechia-Slovakia,shared,0,0,0,true
+SVN-01-1,2764005,2134911,YUG,NW. Balkan Pen.,shared,0,0,0,true
+SWE-01-1,365918,511535,SWE,Sweden,within,0,0,0,true
+SYC-01-1,9369,96641,ALD,Aldabra,within,0,0,0,true
+SYC-01-1,9369,96646,SEY,Seychelles,within,0,0,0,true
+SYR-01-1,351647,,LBS,Lebanon-Syria,shared,,,,false
+THA-01-1,2703160,2078825,THA,Thailand,within,1,0,0,true
+TJK-01-1,289394,1461676,TZK,Tadzhikistan,within,0,0,0,true
+TJK-02-1,340054,400023,TZK,Tadzhikistan,within,0,0,0,true
+TON-01-1,2817168,2179407,TON,Tonga,within,1,0,0,true
+TTO-01-1,214231,233091,TRT,Trinidad-Tobago,within,0,0,0,true
+TUN-01-1,351937,,TUN,Tunisia,within,,,,false
+TUR-01-1,289394,1461653,TUE,Türkiye-in-Europe,within,0,0,0,true
+TUR-01-1,289394,1461688,TUR,Türkiye,within,0,0,0,true
+TWN-01-1,2901820,2290168,CHS,China Southeast,excluded,1,0,0,false
+TWN-01-1,2901820,,SCS,South China Sea,excluded,,,,false
+TWN-01-1,2901820,2290159,TAI,Taiwan,within,1,0,0,true
+UKR-01-1,2458547,2265465,KRY,Krym,within,0,0,0,true
+UKR-01-1,2458547,2265464,UKR,Ukraine,shared,0,0,0,true
+URY-01-1,2800831,2164741,URU,Uruguay,within,0,0,0,true
+USA-01-1,2964569,4777783,ALA,Alabama,within,0,0,0,true
+USA-01-1,2964569,,ALU,Aleutian Is.,within,,,,false
+USA-01-1,2964569,4777777,ARI,Arizona,within,0,0,0,true
+USA-01-1,2964569,4777784,ARK,Arkansas,within,0,0,0,true
+USA-01-1,2964569,4777734,ASK,Alaska,within,0,0,0,true
+USA-01-1,2964569,4777778,CAL,California,within,0,0,0,true
+USA-01-1,2964569,4777764,CNT,Connecticut,within,0,0,0,true
+USA-01-1,2964569,4777748,COL,Colorado,within,0,0,0,true
+USA-01-1,2964569,4777785,DEL,Delaware,within,0,0,0,true
+USA-01-1,2964569,4777786,FLA,Florida,within,0,0,0,true
+USA-01-1,2964569,,HAW,Hawaii,within,,,,false
+USA-01-1,2964569,4777749,IDA,Idaho,within,0,0,0,true
+USA-01-1,2964569,4777754,ILL,Illinois,within,0,0,0,true
+USA-01-1,2964569,4777765,INI,Indiana,within,0,0,0,true
+USA-01-1,2964569,4777755,IOW,Iowa,within,0,0,0,true
+USA-01-1,2964569,4777756,KAN,Kansas,within,0,0,0,true
+USA-01-1,2964569,4777788,KTY,Kentucky,within,0,0,0,true
+USA-01-1,2964569,4777789,LOU,Louisiana,within,0,0,0,true
+USA-01-1,2964569,4777766,MAI,Maine,within,0,0,0,true
+USA-01-1,2964569,4777767,MAS,Massachusetts,within,0,0,0,true
+USA-01-1,2964569,4777768,MIC,Michigan,within,0,0,0,true
+USA-01-1,2964569,4777757,MIN,Minnesota,within,0,0,0,true
+USA-01-1,2964569,4777750,MNT,Montana,within,0,0,0,true
+USA-01-1,2964569,4777790,MRY,Maryland,within,0,0,0,true
+USA-01-1,2964569,4777791,MSI,Mississippi,within,0,0,0,true
+USA-01-1,2964569,4777758,MSO,Missouri,within,0,0,0,true
+USA-01-1,2964569,4777792,NCA,North Carolina,within,0,0,0,true
+USA-01-1,2964569,4777759,NDA,North Dakota,within,0,0,0,true
+USA-01-1,2964569,4777760,NEB,Nebraska,within,0,0,0,true
+USA-01-1,2964569,4777779,NEV,Nevada,within,0,0,0,true
+USA-01-1,2964569,4777769,NWH,New Hampshire,within,0,0,0,true
+USA-01-1,2964569,4777770,NWJ,New Jersey,within,0,0,0,true
+USA-01-1,2964569,4777781,NWM,New Mexico,within,0,0,0,true
+USA-01-1,2964569,4777771,NWY,New York,within,0,0,0,true
+USA-01-1,2964569,4777772,OHI,Ohio,within,0,0,0,true
+USA-01-1,2964569,4777761,OKL,Oklahoma,within,0,0,0,true
+USA-01-1,2964569,4777751,ORE,Oregon,within,0,0,0,true
+USA-01-1,2964569,4777773,PEN,Pennsylvania,within,0,0,0,true
+USA-01-1,2964569,4777774,RHO,Rhode I.,within,0,0,0,true
+USA-01-1,2964569,4777793,SCA,South Carolina,within,0,0,0,true
+USA-01-1,2964569,4777762,SDA,South Dakota,within,0,0,0,true
+USA-01-1,2964569,4777794,TEN,Tennessee,within,0,0,0,true
+USA-01-1,2964569,4777782,TEX,Texas,within,0,0,0,true
+USA-01-1,2964569,4777780,UTA,Utah,within,0,0,0,true
+USA-01-1,2964569,4777775,VER,Vermont,within,0,0,0,true
+USA-01-1,2964569,4777795,VRG,Virginia,within,0,0,0,true
+USA-01-1,2964569,4777752,WAS,Washington,within,0,0,0,true
+USA-01-1,2964569,4777796,WDC,District of Columbia,within,0,0,0,true
+USA-01-1,2964569,4777763,WIS,Wisconsin,within,0,0,0,true
+USA-01-1,2964569,4777776,WVA,West Virginia,within,0,0,0,true
+USA-01-1,2964569,4777753,WYO,Wyoming,within,0,0,0,true
+USA-02-1,171386,1435523,ALA,Alabama,within,0,0,0,true
+USA-02-1,171386,,ALU,Aleutian Is.,within,,,,false
+USA-02-1,171386,1435517,ARI,Arizona,within,0,0,0,true
+USA-02-1,171386,1435524,ARK,Arkansas,within,0,0,0,true
+USA-02-1,171386,,ASK,Alaska,within,,,,false
+USA-02-1,171386,1435518,CAL,California,within,0,0,0,true
+USA-02-1,171386,1435504,CNT,Connecticut,within,0,0,0,true
+USA-02-1,171386,1435489,COL,Colorado,within,0,0,0,true
+USA-02-1,171386,1435525,DEL,Delaware,within,0,0,0,true
+USA-02-1,171386,1435526,FLA,Florida,within,0,0,0,true
+USA-02-1,171386,,HAW,Hawaii,within,,,,false
+USA-02-1,171386,,IDA,Idaho,within,,,,false
+USA-02-1,171386,1435494,ILL,Illinois,within,0,0,0,true
+USA-02-1,171386,1435505,INI,Indiana,within,0,0,0,true
+USA-02-1,171386,1435495,IOW,Iowa,within,0,0,0,true
+USA-02-1,171386,1435496,KAN,Kansas,within,0,0,0,true
+USA-02-1,171386,1435528,KTY,Kentucky,within,0,0,0,true
+USA-02-1,171386,1435529,LOU,Louisiana,within,0,0,0,true
+USA-02-1,171386,1435506,MAI,Maine,within,0,0,0,true
+USA-02-1,171386,1435507,MAS,Massachusetts,within,0,0,0,true
+USA-02-1,171386,1435508,MIC,Michigan,within,0,0,0,true
+USA-02-1,171386,1435497,MIN,Minnesota,within,0,0,0,true
+USA-02-1,171386,1435490,MNT,Montana,within,0,0,0,true
+USA-02-1,171386,1435530,MRY,Maryland,within,0,0,0,true
+USA-02-1,171386,1435531,MSI,Mississippi,within,0,0,0,true
+USA-02-1,171386,1435498,MSO,Missouri,within,0,0,0,true
+USA-02-1,171386,1435532,NCA,North Carolina,within,0,0,0,true
+USA-02-1,171386,1435499,NDA,North Dakota,within,0,0,0,true
+USA-02-1,171386,1435500,NEB,Nebraska,within,0,0,0,true
+USA-02-1,171386,1435519,NEV,Nevada,within,0,0,0,true
+USA-02-1,171386,1435509,NWH,New Hampshire,within,0,0,0,true
+USA-02-1,171386,1435510,NWJ,New Jersey,within,0,0,0,true
+USA-02-1,171386,1435521,NWM,New Mexico,within,0,0,0,true
+USA-02-1,171386,1435511,NWY,New York,within,0,0,0,true
+USA-02-1,171386,1435512,OHI,Ohio,within,0,0,0,true
+USA-02-1,171386,1435501,OKL,Oklahoma,within,0,0,0,true
+USA-02-1,171386,1435491,ORE,Oregon,within,0,0,0,true
+USA-02-1,171386,1435513,PEN,Pennsylvania,within,0,0,0,true
+USA-02-1,171386,1435514,RHO,Rhode I.,within,0,0,0,true
+USA-02-1,171386,1435533,SCA,South Carolina,within,0,0,0,true
+USA-02-1,171386,1435502,SDA,South Dakota,within,0,0,0,true
+USA-02-1,171386,1435534,TEN,Tennessee,within,0,0,0,true
+USA-02-1,171386,1435522,TEX,Texas,within,0,0,0,true
+USA-02-1,171386,1435520,UTA,Utah,within,0,0,0,true
+USA-02-1,171386,1435515,VER,Vermont,within,0,0,0,true
+USA-02-1,171386,1435535,VRG,Virginia,within,0,0,0,true
+USA-02-1,171386,1435492,WAS,Washington,within,0,0,0,true
+USA-02-1,171386,1435536,WDC,District of Columbia,within,0,0,0,true
+USA-02-1,171386,1435503,WIS,Wisconsin,within,0,0,0,true
+USA-02-1,171386,1435516,WVA,West Virginia,within,0,0,0,true
+USA-02-1,171386,1435493,WYO,Wyoming,within,0,0,0,true
+VCT-01-1,2596514,,WIN,Windward Is.,shared,,,,false
+VEN-01-1,36040,,LEE,Leeward Is.,excluded,,,,false
+VEN-01-1,36040,14118,VEN,Venezuela,within,0,0,0,true
+VEN-01-1,36040,,VNA,Venezuelan Antilles,within,,,,false
+VEN-02-1,347059,680188,LEE,Leeward Is.,excluded,1,0,0,false
+VEN-02-1,347059,494585,VEN,Venezuela,within,0,0,0,true
+VEN-02-1,347059,680190,VNA,Venezuelan Antilles,within,1,0,0,false
+VNM-01-1,2384945,,SCS,South China Sea,excluded,,,,false
+VNM-01-1,2384945,2273302,VIE,Vietnam,within,0,0,0,true
+VUT-01-1,383425,,VAN,Vanuatu,within,,,,false
+WSM-01-1,218995,4881470,SAM,Samoa,shared,1,0,0,true
+YEM-01-1,374548,,SOC,Socotra,within,,,,false
+YEM-01-1,374548,521599,YEM,Yemen,within,0,0,0,true
+YEM-02-1,304609,345403,SOC,Socotra,within,0,0,0,true
+YEM-02-1,304609,,YEM,Yemen,within,,,,false
+ZAF-01-1,2564267,2835238,CPP,Cape Provinces,within,0,0,0,true
+ZAF-01-1,2564267,,MPE,Marion-Prince Edward Is.,within,,,,false
+ZAF-01-1,2564267,,NAT,KwaZulu-Natal,within,,,,false
+ZAF-01-1,2564267,,OFS,Free State,within,,,,false
+ZAF-01-1,2564267,,TVL,Northern Provinces,within,,,,false
+ZAF-02-1,380968,542688,CPP,Cape Provinces,within,0,0,0,true
+ZAF-02-1,380968,,MPE,Marion-Prince Edward Is.,within,,,,false
+ZAF-02-1,380968,650796,NAT,KwaZulu-Natal,within,0,0,0,true
+ZAF-02-1,380968,650797,OFS,Free State,within,0,0,0,true
+ZAF-02-1,380968,650799,TVL,Northern Provinces,within,0,0,0,true
+ZWE-01-1,307988,371660,ZIM,Zimbabwe,within,0,0,0,true

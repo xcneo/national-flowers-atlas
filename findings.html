@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Findings · National Plants Atlas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=18">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <div class="brand-row">
+        <a class="brand" href="index.html">National Plants Atlas<span>Official plant emblems and whether they are native</span></a>
+        <p class="version">Version 2.0.0 · 30 December 2026</p>
+      </div>
+      <nav class="tabs" aria-label="Main">
+        <a href="index.html">Overview</a>
+        <a href="map.html">Map</a>
+        <a href="cases.html">Case studies</a>
+        <a href="findings.html" aria-current="page">Findings</a>
+        <a href="methodology.html">Methods</a>
+        <a href="data.html">Data</a>
+        <a href="references.html">References</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="content">
+    <div class="page-head">
+      <h1>Findings</h1>
+      <p>Checked and unchecked records are separated below. The report and source notes follow.</p>
+    </div>
+    <section id="infographic" aria-labelledby="figure-title">
+      <h2 id="figure-title">Checked and unchecked records</h2>
+      <p class="muted">81 countries have at least one plant record counted as official. A checked record was confirmed on a government or legal page. An unchecked record is labelled “Reported official, not independently verified”.</p>
+
+      <div class="pair">
+        <section class="figure-panel checked">
+          <p class="figure-kicker">Independently checked</p>
+          <p class="big">47 records</p>
+          <p class="sub">30 countries have at least one checked record. 16 statutory, 21 executive, 10 administrative.</p>
+          <h3>Native or endemic: 40 of 47</h3>
+          <div class="meter" role="img" aria-label="40 native or endemic, 7 not"><span class="native" style="width:85%"></span><span class="away" style="width:15%"></span></div>
+          <p class="sub">In 21 of the 30 countries, every counted emblem is native or endemic.</p>
+        </section>
+        <section class="figure-panel unchecked">
+          <p class="figure-kicker">Reported official, not independently verified</p>
+          <p class="big">90 records</p>
+          <p class="sub">51 countries rest entirely on these records. Lim et al. (2013) are the only source read.</p>
+          <h3>Native or endemic: 63 of 90</h3>
+          <div class="meter" role="img" aria-label="63 native or endemic, 27 not"><span class="native" style="width:70%"></span><span class="away" style="width:30%"></span></div>
+          <p class="sub">In 31 of the 51 countries, every counted emblem is native or endemic.</p>
+        </section>
+      </div>
+
+      <div class="figure-legend">
+        <span><i class="native"></i>Native or endemic</span>
+        <span><i class="away"></i>Introduced, not native, cultivated or unresolved</span>
+      </div>
+
+      <h3>Ten countries checked beyond Lim et al.</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Country</th><th>What was read</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td>Chile</td><td>Decree 62, 1977</td><td>Checked. Copihue is the national flower.</td></tr>
+            <tr><td>Iceland</td><td>Parliamentary resolution, 2006</td><td>Checked. Mountain avens is the national flower.</td></tr>
+            <tr><td>Thailand</td><td>Cabinet resolution, 2 October 2001</td><td>Checked. Ratchaphruek is the national flower. The gazette text was not opened.</td></tr>
+            <tr><td>Jordan</td><td>Foreign Ministry page</td><td>Checked as government recognition. No decree found.</td></tr>
+            <tr><td>South Korea</td><td>Interior Ministry page</td><td>Checked as government recognition. No statute found.</td></tr>
+            <tr><td>Latvia</td><td>Ministry page, 2015</td><td>Oxeye daisy checked. Oak and lime still unverified.</td></tr>
+            <tr><td>Sri Lanka</td><td>Cabinet decision, 2015, and government overview</td><td>Checked. Scientific names on the two pages disagree.</td></tr>
+            <tr><td>India</td><td>Archived national portal pages</td><td>Tree and fruit checked as government recognition. Lotus still disputed.</td></tr>
+            <tr><td>Finland</td><td>Foreign Ministry site</td><td>Not official. The site describes public polls. Conflict with Lim et al. recorded.</td></tr>
+            <tr><td>Greece</td><td>Presidency emblem page</td><td>Still unverified. Laurel on the emblem is not a designation.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted">Nativity rule: if Plants of the World Online lists the plant as native to the country, it is native. A genus counts if at least one species is native there. Across all 81 countries, 52 have only native or endemic emblems.</p>
+    </section>
+
+    <article class="report" id="report"><p>Loading the report…</p></article>
+  </main>
+
+  <footer class="site-footer"><div class="wrap">Source notes for the ten countries are in the report on this page. The full source register is on <a href="references.html#register">References</a>.</div></footer>
+  <script src="docs.js?v=18"></script>
+</body>
+</html>

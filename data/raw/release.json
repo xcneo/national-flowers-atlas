@@ -1,0 +1,17 @@
+{
+  "title": "National Plants Atlas",
+  "version": "2.0.0",
+  "date": "2026-12-30",
+  "author": "Neo Xuan Che",
+  "repository": "https://github.com/xcneo/national-flowers-atlas",
+  "doi": "",
+  "wcvp": {
+    "version": "16",
+    "extracted": "2026-06-04",
+    "citation": "Govaerts R (ed.). 2026. WCVP: World Checklist of Vascular Plants. Facilitated by the Royal Botanic Gardens, Kew.",
+    "doi": "https://doi.org/10.34885/egs6-cp24",
+    "download": "https://sftp.kew.org/pub/data-repositories/WCVP/wcvp.zip",
+    "licence": "CC BY 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by/3.0/"
+  }
+}

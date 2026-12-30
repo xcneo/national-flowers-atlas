@@ -1,0 +1,15 @@
+Copyright (c) 2026 Neo Xuan Che
+
+No open licence has been chosen yet for the code, text and classifications
+created for this atlas. Until one is added here, all rights in that material
+are reserved.
+
+Third-party material keeps its own terms:
+
+- data/raw/wcvp/: World Checklist of Vascular Plants, facilitated by the
+  Royal Botanic Gardens, Kew. Licensed under CC BY 3.0
+  (https://creativecommons.org/licenses/by/3.0/).
+- data/raw/geo/countries.geojson: Natural Earth via datasets/geo-countries.
+  ODC Public Domain Dedication and Licence 1.0.
+- Cited publications, legislation and web pages remain under their own terms.
+  See docs/sources.md.
