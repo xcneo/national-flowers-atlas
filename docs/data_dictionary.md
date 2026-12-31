@@ -33,20 +33,20 @@ One row per country or territory.
 | `country` | id | text | yes | Short English name of the country or territory. |
 | `entity_type` | id | [entity_type](#entity_type) | yes | Relationship of the entity to the United Nations. |
 | `baseline_2013` | source | [baseline_2013](#baseline_2013) | yes | Outcome recorded by Lim et al. (2013). |
-| `official_status` | result | [official_status](#official_status) | yes | Single overall status. official whenever at least one official record exists. When strongest_basis is unspecified, every such record is reported official, not independently verified. |
-| `uncertainty_reason` | interpretation | [uncertainty_reason](#uncertainty_reason) | no | Category explaining a status other than official or none. |
+| `official_status` | result | [official_status](#official_status) | yes | Single overall status. designated if a designating instrument was read, or a government page describing one was read; otherwise recognised if a government page names the emblem and no instrument was identified; otherwise reported if the only source is Lim et al. (2013). |
+| `uncertainty_reason` | interpretation | [uncertainty_reason](#uncertainty_reason) | no | Category explaining a status other than designated or none. |
 | `status_explanation` | interpretation | text | yes | Explanation of the overall status. |
 | `source_id` | source | id | yes | Source for the overall status. |
 | `source_url` | source | url | yes | Link to that source. |
 | `source_locator` | source | text | no | Location within that source. |
 | `evidence_type` | source | [evidence_type](#evidence_type) | yes | Kind of document that supports the overall status. |
 | `supporting_source_ids` | source | list | no | Other sources consulted. |
-| `official_designations` | result | int | yes | Number of distinct official designations. |
-| `official_records` | result | int | yes | Number of official taxon records. |
-| `has_official_flower` | result | bool | yes | True when at least one official flower record exists. |
-| `strongest_basis` | result | [designation_basis](#designation_basis) | no | Most formal basis among official records, in the order statutory, executive_instrument, administrative, unspecified. |
-| `official_emblems` | result | list | no | Official records as 'plant name (accepted taxon)'. |
-| `country_nativity` | result | [country_nativity](#country_nativity) | yes | Combined nativity of the official records. |
+| `counted_designations` | result | int | yes | Number of distinct designated, recognised or reported designations. |
+| `counted_records` | result | int | yes | Number of designated, recognised or reported taxon records. |
+| `has_designated_flower` | result | bool | yes | True when at least one designated flower record exists. |
+| `strongest_basis` | result | [designation_basis](#designation_basis) | no | Most formal basis among designated, recognised or reported records, in the order statutory, executive_instrument, administrative, unspecified. |
+| `counted_emblems` | result | list | no | Designated, recognised or reported records as 'plant name (accepted taxon)'. |
+| `country_nativity` | result | [country_nativity](#country_nativity) | yes | Combined nativity of the designated, recognised or reported records. |
 | `mixed_basis` | result | [mixed_basis](#mixed_basis) | no | Where the disagreement behind a mixed class arises. |
 | `botanical_regions` | interpretation | list | yes | WGSRPD Level 3 codes assigned to the country. |
 | `notes` | interpretation | text | no | Additional context. |
@@ -72,8 +72,8 @@ One row per taxon within a designation, official or not.
 | `declared_name` | source | text | yes | Name of the plant as worded by the source. |
 | `source_statement` | source | text | yes | What the source says, without inference by the atlas. |
 | `designation_type` | interpretation | [designation_type](#designation_type) | yes | Standardised category of the emblem. |
-| `official_status` | interpretation | [official_status](#official_status) | yes | Standing of this designation. Only official, conflicting, public_vote and widely_cited occur at this level. |
-| `designation_basis` | interpretation | [designation_basis](#designation_basis) | yes | Nature of the act that established the designation, whether read directly or reported by a government source. |
+| `official_status` | interpretation | [official_status](#official_status) | yes | Standing of this record. designated, recognised and reported are kept apart. Recognition is not designation, and a Lim et al. report is not a finding that the plant is official. |
+| `designation_basis` | interpretation | [designation_basis](#designation_basis) | yes | Nature of the act claimed for the designation, whether read directly or only reported. |
 | `adopted_date` | interpretation | date | no | Date of adoption as YYYY, YYYY-MM or YYYY-MM-DD. |
 | `adopted_note` | interpretation | text | no | Qualification of the adoption date. |
 | `scientific_name` | interpretation | text | yes | Scientific name the atlas assigns to the designation, before resolution through WCVP. |
@@ -140,7 +140,7 @@ One row per designation record and region assigned to its country, including exc
 
 ## Input-only fields
 
-- `recorded_status` in `data/raw/countries.csv`: the curated status. The build sets `official` whenever an official record exists.
+- `recorded_status` in `data/raw/countries.csv`: the curated status. The build sets `designated`, `recognised` or `reported` from the designation records, in that order.
 - `name_authority_hint` in `data/raw/designations.csv`: the author citation used to choose between identical WCVP names.
 - `wgsrpd_level4_units` and `note` in `data/raw/region_crosswalk.csv`: the units WGSRPD places in the region and the reason for any special treatment.
 - Files in `data/raw/wcvp/` keep the original WCVP columns.
@@ -151,7 +151,9 @@ One row per designation record and region assigned to its country, including exc
 
 | Value | Definition |
 |---|---|
-| `official` | Designated by a state authority, or reported official by Lim et al. (2013) and not independently verified. designation_basis separates the two: unspecified marks records whose only source read is Lim et al. (2013). |
+| `designated` | A constitution, statute, legislative resolution or executive instrument designating the plant was read, or a government page describing such an instrument was read. |
+| `recognised` | A government page recognises the plant as a national emblem. No designating instrument was identified. Recognition is not designation. |
+| `reported` | Lim et al. (2013) report the plant as official. No designating instrument or government page has been read. This is not a finding that the plant is official. |
 | `conflicting` | Government sources disagree about whether an official emblem exists. |
 | `public_vote` | Chosen in an organised public vote, with no government designation found. |
 | `widely_cited` | Commonly described as a national emblem, with no government designation found. |
@@ -165,7 +167,7 @@ One row per designation record and region assigned to its country, including exc
 | `statutory` | Established in a constitution or by an act or resolution of the national legislature. |
 | `executive_instrument` | Established by a formal executive act: a decree, proclamation, government resolution or regulation. |
 | `administrative` | Recognised on a government website or by a ministerial announcement, with no formal instrument identified. |
-| `unspecified` | Reported official, not independently verified. The only source read is Lim et al. (2013), which does not state a legal basis. |
+| `unspecified` | The only source read is Lim et al. (2013), which does not state a legal basis. |
 | `unofficial` | No state designation. |
 
 ## designation_type
@@ -226,6 +228,8 @@ One row per designation record and region assigned to its country, including exc
 | `sources_disagree` | Identified government sources contradict each other. |
 | `vote_without_designation` | A public vote took place but no government designation followed. |
 | `no_instrument_found` | The claim is widespread but no designating instrument was found. |
+| `recognition_without_instrument` | A government page recognises the emblem, but no designating instrument was identified. |
+| `reported_without_verification` | Lim et al. (2013) report an emblem, and no designating instrument or government page has been read. |
 
 ## taxon_rank
 
@@ -279,13 +283,13 @@ One row per designation record and region assigned to its country, including exc
 
 | Value | Definition |
 |---|---|
-| `endemic` | Every scored official record is endemic. |
-| `native` | Every scored official record is native or endemic. |
-| `mixed` | At least one official record is native or endemic and at least one is introduced, not native or cultivated. |
-| `not_native` | No official record is native and at least one is introduced or not native. |
-| `cultivated` | Every scored official record is cultivated. |
-| `unresolved` | Every official record is unresolved. |
-| `not_applicable` | There is no official record. |
+| `endemic` | Every scored designated, recognised or reported record is endemic. |
+| `native` | Every scored designated, recognised or reported record is native or endemic. |
+| `mixed` | At least one designated, recognised or reported record is native or endemic and at least one is introduced, not native or cultivated. |
+| `not_native` | No designated, recognised or reported record is native and at least one is introduced or not native. |
+| `cultivated` | Every scored designated, recognised or reported record is cultivated. |
+| `unresolved` | Every designated, recognised or reported record is unresolved. |
+| `not_applicable` | There is no designated, recognised or reported record. |
 
 ## mixed_basis
 

@@ -49,6 +49,7 @@ Text of an act of the legislature.
 | `pry_4631` | [Ley N° 4631, que declara árbol nacional al lapacho (tajy)](https://www.bacn.gov.py/leyes-paraguayas/2712/ley-n-4631-declara-arbol-nacional-al-lapacho-tajy) | Biblioteca y Archivo Central del Congreso Nacional, Paraguay | 2012 | 2 |
 | `bra_6607` | [Lei nº 6.607, de 7 de dezembro de 1978](https://www.planalto.gov.br/ccivil_03/leis/l6607.htm) | Presidência da República, Brasil | 1978 | 1 |
 | `nam_act` | [National Symbols of the Republic of Namibia Act, 2018 (Act No. 17 of 2018)](https://www.lac.org.na/laws/2018/6807.pdf) | Government Gazette of Namibia No. 6807 (via Legal Assistance Centre) | 2018 | 0 |
+| `slv_560` | [Decreto Legislativo No. 560 of 21 December 1995 declaring the flor de izote the national flower, Diario Oficial No. 23, Tomo 330, as reproduced by CONACYT](http://www.redicces.org.sv/jspui/bitstream/10972/2372/1/Revista_El_Salvador_CT_Vol._19_No._26_06_2014%203-6.pdf) | Diario Oficial, reproduced by the Consejo Nacional de Ciencia y Tecnología, El Salvador | 1995 | 1 |
 
 ### Legislative resolution
 
@@ -71,10 +72,12 @@ Text of a decree, proclamation, government resolution or regulation.
 | `tjk_1231` | [Decree of the President of the Republic of Tajikistan No. 1231](https://president.tj/event/news/57978) | Official website of the President of Tajikistan | 2026 | 2 |
 | `khm_2005` | [Royal Decree on Designation of Animals and Plants as National Symbols of the Kingdom of Cambodia (unofficial English translation, archived)](https://web.archive.org/web/20070630215053/http://www.forestry.gov.kh/Documents/ROYAL-DECREE-ENG.pdf) | Forestry Administration of Cambodia | 2005 | 3 |
 | `idn_1993` | [Keputusan Presiden No. 4 Tahun 1993 tentang Satwa dan Bunga Nasional (archived copy)](https://web.archive.org/web/20120402234237/http://www.proxsis.com/perundangan/LH/doc/uu/F00-1993-00004.pdf) | President of the Republic of Indonesia | 1993 | 3 |
-| `mlt_sl` | [Species Protection (Designation of National Species) Regulations, S.L. 549.120 (L.N. 25 of 2018)](https://legislation.mt/eli/sl/549.120/eng) | Legislation Malta | 2018 | 0 |
+| `mlt_sl` | [Species Protection (Designation of National Species) Regulations, S.L. 549.120](https://legislation.mt/eli/sl/549.120/eng/pdf) | Legislation Malta | 2018 | 2 |
 | `chl_dto62` | [Decreto 62: Declara al copihue flor nacional](https://www.bcn.cl/leychile/navegar?idNorma=186604) | Ministerio del Interior, Chile. Published by the Biblioteca del Congreso Nacional | 1977 | 1 |
 | `tha_cab` | [Cabinet resolution of 2 October 2001 on Thai national symbols](https://www.eppo.go.th/wp-content/uploads/2026/02/resolution-02-10-44.pdf) | Cabinet of Thailand. Copy hosted by the Energy Policy and Planning Office | 2001 | 1 |
 | `lka_cab` | [Cabinet decision of 10 June 2015: The National Flower of Sri Lanka](https://www.cabinetoffice.gov.lk/cab/index.php?Itemid=49&dID=6113&id=16&lang=en&option=com_content&view=article) | Office of the Cabinet of Ministers, Sri Lanka | 2015 | 1 |
+| `aus_gaz` | [Proclamation of the national floral emblem, Commonwealth of Australia Gazette No. S 259, bound with Gazette No. GN 33](https://www.legislation.gov.au/files/gazettes/historic/1988/1988GN33.pdf) | Australian Government Publishing Service | 1988 | 1 |
+| `slv_1939` | [Decreto Ejecutivo of 26 June 1939 declaring the bálsamo and the maquilíshuat national trees, Diario Oficial No. 144, Tomo 127, as reproduced by CONACYT](http://www.redicces.org.sv/jspui/bitstream/10972/2372/1/Revista_El_Salvador_CT_Vol._19_No._26_06_2014%203-6.pdf) | Diario Oficial, reproduced by the Consejo Nacional de Ciencia y Tecnología, El Salvador | 1939 | 2 |
 
 ### Government page
 
@@ -82,15 +85,15 @@ Web page published by a government body.
 
 | ID | Title | Author or publisher | Year | Records |
 |---|---|---|---|---|
-| `mlt_era` | [Malta's National Species](https://era.org.mt/topic/national-species/) | Environment and Resources Authority, Malta |  | 2 |
-| `aus_anbg` | [Australian floral emblem](https://www.anbg.gov.au/emblems/aust.emblem.html) | Australian National Botanic Gardens |  | 1 |
+| `mlt_era` | [Malta's National Species](https://era.org.mt/topic/national-species/) | Environment and Resources Authority, Malta |  | 0 |
+| `aus_anbg` | [Australian floral emblem](https://www.anbg.gov.au/emblems/aust.emblem.html) | Australian National Botanic Gardens |  | 0 |
 | `btn_nbc` | [The National Flower of Bhutan found to be a new species!](https://nbc.gov.bt/the-national-flower-of-bhutan-found-to-be-a-new-species/) | National Biodiversity Centre, Bhutan | 2017 | 1 |
 | `sgp_nparks` | [Papilionanthe Miss Joaquim](https://www.nparks.gov.sg/florafaunaweb/flora/2/5/2539) | National Parks Board, Singapore |  | 1 |
 | `zaf_flower` | [National flower](https://www.gov.za/about-sa/national-flower) | South African Government |  | 1 |
 | `zaf_tree` | [National tree](https://www.gov.za/about-sa/national-tree) | South African Government |  | 1 |
 | `twn_pres` | [National flower](https://english.president.gov.tw/Page/98) | Office of the President, Republic of China (Taiwan) |  | 1 |
-| `slv_trees` | [El maquilíshuat: de árbol nacional a árbol de vida](https://www.cultura.gob.sv/el-maquilishuat-de-arbol-nacional-a-arbol-de-vida/) | Ministerio de Cultura, El Salvador | 2023 | 2 |
-| `slv_izote` | [Nuestra Flor Nacional es la Pieza del Mes del MUHNES](https://www.cultura.gob.sv/nuestra-flor-nacional-es-la-pieza-del-mes-del-muhnes/) | Ministerio de Cultura, El Salvador | 2023 | 1 |
+| `slv_trees` | [El maquilíshuat: de árbol nacional a árbol de vida](https://www.cultura.gob.sv/el-maquilishuat-de-arbol-nacional-a-arbol-de-vida/) | Ministerio de Cultura, El Salvador | 2023 | 0 |
+| `slv_izote` | [Nuestra Flor Nacional es la Pieza del Mes del MUHNES](https://www.cultura.gob.sv/nuestra-flor-nacional-es-la-pieza-del-mes-del-muhnes/) | Ministerio de Cultura, El Salvador | 2023 | 0 |
 | `gtm_conap` | [Día de la Monja Blanca, Flor Nacional, Patrimonio Natural de Guatemala](https://conap.gob.gt/dia-de-la-monja-blanca-flor-nacional-patrimonio-natural-de-guatemala/) | Consejo Nacional de Áreas Protegidas, Guatemala | 2021 | 1 |
 | `can_heritage` | [Official symbols of Canada](https://www.canada.ca/en/canadian-heritage/services/official-symbols-canada.html) | Canadian Heritage, Government of Canada |  | 0 |
 | `ind_know` | [National Flower (archived Know India portal)](https://web.archive.org/web/20170819104643/http://knowindia.gov.in/national-identity-elements/national-flower.php) | Government of India | 2017 | 1 |

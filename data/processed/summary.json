@@ -6,7 +6,9 @@
   "other_polity": 4
  },
  "official_status": {
-  "official": 81,
+  "designated": 23,
+  "recognised": 7,
+  "reported": 51,
   "conflicting": 6,
   "public_vote": 5,
   "widely_cited": 1,
@@ -27,9 +29,9 @@
   "within_designation": 0,
   "both": 0
  },
- "countries_with_official_flower": 66,
- "official_designations": 135,
- "official_records": 137,
+ "countries_with_designated_flower": 19,
+ "counted_designations": 135,
+ "counted_records": 137,
  "other_records": 58,
  "record_nativity": {
   "endemic": 14,
@@ -53,7 +55,34 @@
   "fruit": 6,
   "crop": 2
  },
- "countries_reported_by_lim_only": 51,
+ "record_status": {
+  "designated": 37,
+  "recognised": 10,
+  "reported": 90
+ },
  "genus_records": 14,
- "shared_region_records": 14
+ "shared_region_records": 14,
+ "audit": {
+  "designated_records": 37,
+  "recognised_records": 10,
+  "reported_records": 90,
+  "designated_countries": 23,
+  "designated_countries_instrument": 21,
+  "designated_countries_page_only": 2,
+  "recognised_countries": 7,
+  "reported_countries": 51,
+  "designated_native_records": 32,
+  "designated_unique_taxa": 35,
+  "designated_unique_native": 30,
+  "designated_species_records": 29,
+  "designated_species_native": 24,
+  "documents_read_records": 47,
+  "documents_read_unique_taxa": 45,
+  "documents_read_unique_native": 38,
+  "documents_read_species_records": 38,
+  "documents_read_species_native": 32,
+  "reported_unique_taxa": 89,
+  "reported_unique_native": 62,
+  "repeated_country_taxon_records": 3
+ }
 }

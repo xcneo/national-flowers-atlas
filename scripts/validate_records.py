@@ -11,7 +11,7 @@ from urllib.parse import urlparse
 from build_atlas import compute, load, render
 from common import RAW, ROOT, read_csv, read_json, split
 from geometry import feature_code
-from schema import OFFICIAL_EVIDENCE, RECORD_STATUS, TABLES, VOCAB
+from schema import COUNTED_STATUS, DESIGNATING_EVIDENCE, RECOGNITION_EVIDENCE, RECORD_STATUS, REPORTED_EVIDENCE, TABLES, VOCAB
 
 CODE = re.compile(r"^[A-Z]{3}$")
 DATE = re.compile(r"^\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)?$")
@@ -60,7 +60,9 @@ def check_inputs(raw):
         if not valid_url(row["source_url"]):
             err(f"{key}: invalid URL {row['source_url']!r}")
 
-    official = {d["country_code"] for d in raw["designations"] if d["official_status"] == "official"}
+    by_country = {}
+    for d in raw["designations"]:
+        by_country.setdefault(d["country_code"], set()).add(d["official_status"])
     for c in raw["countries"]:
         code, status = c["country_code"], c["recorded_status"]
         check_refs(c, code)
@@ -70,9 +72,13 @@ def check_inputs(raw):
             err(f"{code}: no botanical region")
         if status not in VOCAB["official_status"]:
             err(f"{code}: needs exactly one valid status, found {status!r}")
-        if (status == "official") != (code in official):
+        present = by_country.get(code, set())
+        expected = next((item for item in COUNTED_STATUS if item in present), None)
+        if expected and status != expected:
             err(f"{code}: status {status!r} disagrees with its designation records")
-        if status not in ("official", "none") and not (c["uncertainty_reason"] and c["status_explanation"]):
+        if not expected and status in COUNTED_STATUS:
+            err(f"{code}: status {status!r} disagrees with its designation records")
+        if status not in ("designated", "none") and not (c["uncertainty_reason"] and c["status_explanation"]):
             err(f"{code}: {status} status needs an explanation")
         if status in ("public_vote", "widely_cited") and not any(
                 d["country_code"] == code and d["official_status"] == status for d in raw["designations"]):
@@ -94,15 +100,25 @@ def check_inputs(raw):
                 err(f"{key}: invalid {field} {d[field]!r}")
         if d["official_status"] not in RECORD_STATUS:
             err(f"{key}: invalid official_status {d['official_status']!r}")
-        if d["official_status"] == "official":
-            if sources.get(d["source_id"], {}).get("evidence_type") not in OFFICIAL_EVIDENCE:
-                err(f"{key}: official status rests on insufficient evidence")
-            if d["designation_basis"] == "unofficial":
-                err(f"{key}: official record has an unofficial basis")
-            if (d["designation_basis"] == "unspecified") != (d["source_id"] == "lim2013"):
-                err(f"{key}: unspecified basis must match a Lim et al. (2013) source")
+        evidence = sources.get(d["source_id"], {}).get("evidence_type")
+        if d["official_status"] == "designated":
+            if evidence not in DESIGNATING_EVIDENCE and not (
+                    evidence == "government_page" and d["designation_basis"] in ("statutory", "executive_instrument")):
+                err(f"{key}: designated status needs a designating instrument, or a government page describing one")
+            if d["designation_basis"] not in ("statutory", "executive_instrument"):
+                err(f"{key}: designated record needs a statutory or executive basis")
+        if d["official_status"] == "recognised":
+            if evidence not in RECOGNITION_EVIDENCE:
+                err(f"{key}: recognised status needs a government page")
+            if d["designation_basis"] != "administrative":
+                err(f"{key}: recognised record needs an administrative basis")
+        if d["official_status"] == "reported":
+            if evidence not in REPORTED_EVIDENCE or d["source_id"] != "lim2013":
+                err(f"{key}: reported status needs Lim et al. (2013) as the only source read")
+            if d["designation_basis"] != "unspecified":
+                err(f"{key}: reported record needs an unspecified basis")
         if d["official_status"] in ("public_vote", "widely_cited") and d["designation_basis"] != "unofficial":
-            err(f"{key}: unofficial record has an official basis")
+            err(f"{key}: unofficial record has a designation basis")
         if d["adopted_date"] and not DATE.match(d["adopted_date"]):
             err(f"{key}: bad date {d['adopted_date']!r}")
 
@@ -152,18 +168,19 @@ def check_counts(countries, summary, records):
         counted = Counter(c[field] for c in countries)
         if dict(counted) != {k: v for k, v in summary[field].items() if v}:
             errors.append(f"{field} counts do not match summary.json")
-    official = [r for r in records if r["official_status"] == "official"]
+    counted = [r for r in records if r["official_status"] in COUNTED_STATUS]
     for key, field in (("record_nativity", "nativity_status"), ("record_basis", "designation_basis"), ("record_type", "designation_type")):
-        if dict(Counter(r[field] for r in official)) != {k: v for k, v in summary[key].items() if v}:
+        if dict(Counter(r[field] for r in counted)) != {k: v for k, v in summary[key].items() if v}:
             errors.append(f"{key} counts do not match summary.json")
+    if dict(Counter(r["official_status"] for r in counted)) != {k: v for k, v in summary["record_status"].items() if v}:
+        errors.append("record_status counts do not match summary.json")
     totals = {
-        "official_records": len(official),
-        "other_records": len(records) - len(official),
-        "official_designations": len({r["designation_id"] for r in official}),
-        "countries_with_official_flower": len({r["country_code"] for r in official if r["designation_type"] == "flower"}),
-        "countries_reported_by_lim_only": len({r["country_code"] for r in official} - {r["country_code"] for r in official if r["designation_basis"] != "unspecified"}),
-        "genus_records": sum(r["taxon_rank"] == "genus" for r in official),
-        "shared_region_records": sum(r["shared_region_only"] == "true" for r in official),
+        "counted_records": len(counted),
+        "other_records": len(records) - len(counted),
+        "counted_designations": len({r["designation_id"] for r in counted}),
+        "countries_with_designated_flower": len({r["country_code"] for r in counted if r["designation_type"] == "flower" and r["official_status"] == "designated"}),
+        "genus_records": sum(r["taxon_rank"] == "genus" for r in counted),
+        "shared_region_records": sum(r["shared_region_only"] == "true" for r in counted),
     }
     errors += [f"{k} does not match summary.json" for k, v in totals.items() if summary[k] != v]
     return errors

@@ -4,7 +4,10 @@
 
 ## Designations
 
-- 90 of 137 official records still rest only on Lim et al. (2013). The method explains how those records are labelled.
+- 90 records still rest only on Lim et al. (2013). They are `reported`, not official.
+- 10 records rest on a government page. Recognition is not designation.
+- Of 23 designated countries, the instrument itself was read for 21. Guatemala and Taiwan rest on a government page describing an instrument. Those instruments were not opened.
+- Records whose instrument or government page could be found are not a random sample. States with searchable gazettes may differ from those without.
 - The 54 countries classed as `none` rely on replies given in 2011-2012. Later designations were searched for selectively, so some may be missing.
 - 52 entities are unconfirmed. This is an absence of evidence.
 - Lim et al. do not publish the content of conflicting replies.
@@ -13,16 +16,16 @@
 
 ## Taxonomy and nativity
 
-- 18 official records depend on an inferred or revised identification.
+- 20 designated, recognised or reported records depend on an inferred or revised identification.
 - WCVP is one taxonomic opinion. National floras may accept different names or ranges.
-- 14 official records are native only on the evidence of a region shared with other territories. Endemism cannot be detected inside such regions.
+- 14 designated, recognised or reported records are native only on the evidence of a region shared with other territories. Endemism cannot be detected inside such regions.
 - `not_native` means WCVP has no record in the country. WCVP's coverage of introduced plants is less complete than its coverage of native plants.
 - A genus is native if at least one of its species is native. That can hold even when the plants people have in mind are introduced.
 - Cultivated crops and ornamental forms are scored from the wild range of their species.
 
 ## Countries with uncertain status
 
-This section covers countries whose overall status is uncertain. Unverified official records are not listed here.
+This section covers countries whose overall status is uncertain. Reported and recognised records are listed with their countries.
 
 | Reason | Definition | Countries |
 |---|---|---|
@@ -34,6 +37,8 @@ This section covers countries whose overall status is uncertain. Unverified offi
 | `sources_disagree` | Identified government sources contradict each other. | 1 |
 | `vote_without_designation` | A public vote took place but no government designation followed. | 5 |
 | `no_instrument_found` | The claim is widespread but no designating instrument was found. | 1 |
+| `recognition_without_instrument` | A government page recognises the emblem, but no designating instrument was identified. | 7 |
+| `reported_without_verification` | Lim et al. (2013) report an emblem, and no designating instrument or government page has been read. | 51 |
 
 | Country | Status | Explanation |
 |---|---|---|
@@ -48,6 +53,64 @@ This section covers countries whose overall status is uncertain. Unverified offi
 | Israel | public vote | The anemone was chosen in a 2013 online election run by the Society for the Protection of Nature in Israel, a non-governmental organisation. No government designation was found. Lim et al. (2013) had recorded conflicting replies. |
 | Netherlands | public vote | The daisy was chosen in a 2023 vote by listeners of the radio programme Vroege Vogels. No government designation was found. The Netherlands had reported no official biological emblems to Lim et al. (2013). |
 | Sweden | public vote | The harebell was chosen in a 2021 public vote initiated by the Swedish Botanical Society. No government designation was found. Sweden had reported no official biological emblems to Lim et al. (2013). |
+| Bhutan | recognised | A government page recognises a plant emblem. No designating instrument was identified. |
+| India | recognised | Archived government pages present the mango as the national fruit and the banyan as the national tree. The lotus remains disputed. |
+| Jordan | recognised | The Ministry of Foreign Affairs names the black iris as the national flower. No decree was found. |
+| Latvia | recognised | A ministry page names the oxeye daisy as the national plant. The oak and lime are still reported only by Lim et al. (2013). |
+| Singapore | recognised | A government page recognises a plant emblem. No designating instrument was identified. |
+| South Africa | recognised | A government page recognises a plant emblem. No designating instrument was identified. |
+| South Korea | recognised | The Ministry of the Interior and Safety lists the mugunghwa as the national flower. No designating statute was found. |
+| Antigua and Barbuda | reported | Lim et al. (2013) report a plant emblem. No designating instrument or government page has been read. |
+| Argentina | reported | Lim et al. (2013) report a plant emblem. No designating instrument or government page has been read. |
+| Bahamas | reported | Lim et al. (2013) report a plant emblem. No designating instrument or government page has been read. |
+| Barbados | reported | Lim et al. (2013) report a plant emblem. No designating instrument or government page has been read. |
+| Belize | reported | Lim et al. (2013) report a plant emblem. No designating instrument or government page has been read. |
+| Bulgaria | reported | Lim et al. (2013) report a plant emblem. No designating instrument or government page has been read. |
+| Colombia | reported | Lim et al. (2013) report a plant emblem. No designating instrument or government page has been read. |
+| Comoros | reported | Lim et al. (2013) report a plant emblem. No designating instrument or government page has been read. |
+| Costa Rica | reported | Lim et al. (2013) report a plant emblem. No designating instrument or government page has been read. |
+| Croatia | reported | Lim et al. (2013) report a plant emblem. No designating instrument or government page has been read. |
+| Cuba | reported | Lim et al. (2013) report a plant emblem. No designating instrument or government page has been read. |
+| Cyprus | reported | Lim et al. (2013) report a plant emblem. No designating instrument or government page has been read. |
+| Dominica | reported | Lim et al. (2013) report a plant emblem. No designating instrument or government page has been read. |
+| Dominican Republic | reported | Lim et al. (2013) report a plant emblem. No designating instrument or government page has been read. |
+| Ecuador | reported | Lim et al. (2013) report a plant emblem. No designating instrument or government page has been read. |
+| Fiji | reported | Lim et al. (2013) report a plant emblem. No designating instrument or government page has been read. |
+| Gabon | reported | Lim et al. (2013) report a plant emblem. No designating instrument or government page has been read. |
+| Gambia | reported | Lim et al. (2013) report a plant emblem. No designating instrument or government page has been read. |
+| Greece | reported | Lim et al. (2013) report a plant emblem. No designating instrument or government page has been read. The Presidency describes laurel on the national emblem. That page does not designate a national flower or tree, and no designating instrument was found. |
+| Grenada | reported | Lim et al. (2013) report a plant emblem. No designating instrument or government page has been read. |
+| Guyana | reported | Lim et al. (2013) report a plant emblem. No designating instrument or government page has been read. |
+| Honduras | reported | Lim et al. (2013) report a plant emblem. No designating instrument or government page has been read. |
+| Jamaica | reported | Lim et al. (2013) report a plant emblem. No designating instrument or government page has been read. |
+| Kuwait | reported | Lim et al. (2013) report a plant emblem. No designating instrument or government page has been read. |
+| Laos | reported | Lim et al. (2013) report a plant emblem. No designating instrument or government page has been read. |
+| Lebanon | reported | Lim et al. (2013) report a plant emblem. No designating instrument or government page has been read. |
+| Madagascar | reported | Lim et al. (2013) report a plant emblem. No designating instrument or government page has been read. |
+| Malaysia | reported | Lim et al. (2013) report a plant emblem. No designating instrument or government page has been read. |
+| Maldives | reported | Lim et al. (2013) report a plant emblem. No designating instrument or government page has been read. |
+| Mauritius | reported | Lim et al. (2013) report a plant emblem. No designating instrument or government page has been read. |
+| Myanmar | reported | Lim et al. (2013) report a plant emblem. No designating instrument or government page has been read. |
+| Nicaragua | reported | Lim et al. (2013) report a plant emblem. No designating instrument or government page has been read. |
+| Nigeria | reported | Lim et al. (2013) report a plant emblem. No designating instrument or government page has been read. |
+| North Korea | reported | Lim et al. (2013) report a plant emblem. No designating instrument or government page has been read. |
+| Norway | reported | Lim et al. (2013) report a plant emblem. No designating instrument or government page has been read. |
+| Pakistan | reported | Lim et al. (2013) report a plant emblem. No designating instrument or government page has been read. |
+| Panama | reported | Lim et al. (2013) report a plant emblem. No designating instrument or government page has been read. |
+| Peru | reported | Lim et al. (2013) report a plant emblem. No designating instrument or government page has been read. |
+| Philippines | reported | Lim et al. (2013) report a plant emblem. No designating instrument or government page has been read. |
+| Saint Kitts and Nevis | reported | Lim et al. (2013) report a plant emblem. No designating instrument or government page has been read. |
+| Saint Lucia | reported | Lim et al. (2013) report a plant emblem. No designating instrument or government page has been read. |
+| Saint Vincent and the Grenadines | reported | Lim et al. (2013) report a plant emblem. No designating instrument or government page has been read. |
+| Samoa | reported | Lim et al. (2013) report a plant emblem. No designating instrument or government page has been read. |
+| Senegal | reported | Lim et al. (2013) report a plant emblem. No designating instrument or government page has been read. |
+| Seychelles | reported | Lim et al. (2013) report a plant emblem. No designating instrument or government page has been read. |
+| Suriname | reported | Lim et al. (2013) report a plant emblem. No designating instrument or government page has been read. |
+| Trinidad and Tobago | reported | Lim et al. (2013) report a plant emblem. No designating instrument or government page has been read. |
+| Vanuatu | reported | Lim et al. (2013) report a plant emblem. No designating instrument or government page has been read. |
+| Venezuela | reported | Lim et al. (2013) report a plant emblem. No designating instrument or government page has been read. |
+| Yemen | reported | Lim et al. (2013) report a plant emblem. No designating instrument or government page has been read. |
+| Zimbabwe | reported | Lim et al. (2013) report a plant emblem. No designating instrument or government page has been read. |
 | Albania | unconfirmed | Albania did not confirm whether it has official biological emblems during the June 2011 to September 2012 survey by Lim et al. (2013). Lim et al. do not mark it as a non-response and give no further detail. No later designation was found. |
 | Angola | unconfirmed | Angola did not confirm whether it has official biological emblems during the June 2011 to September 2012 survey by Lim et al. (2013). Lim et al. do not mark it as a non-response and give no further detail. No later designation was found. |
 | Benin | unconfirmed | Benin did not confirm whether it has official biological emblems during the June 2011 to September 2012 survey by Lim et al. (2013). Lim et al. do not mark it as a non-response and give no further detail. No later designation was found. |

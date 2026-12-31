@@ -45,6 +45,39 @@ function render(md, doc) {
   return out.join("\n");
 }
 
+async function showAudit() {
+  const box = document.getElementById("audit");
+  if (!box) return;
+  const pct = (n, total) => Math.round((100 * n) / total);
+  const line = (native, total) => `${native} of ${total} (${pct(native, total)}%)`;
+  try {
+    const res = await fetch("data/processed/summary.json");
+    if (!res.ok) throw new Error(res.status);
+    const a = (await res.json()).audit;
+    box.innerHTML = `
+    <p>This is an audit of how far checking has got. Records with a findable instrument or government page are not a random sample of emblems. States with searchable gazettes may differ from those without.</p>
+    <div class="pair">
+      <section class="figure-panel checked">
+        <p class="figure-kicker">Designated</p>
+        <p class="big">${a.designated_countries} countries</p>
+        <p class="sub">${a.designated_records} designated records. The instrument itself was read for ${a.designated_countries_instrument}. Guatemala and Taiwan rest on a government page describing an instrument. Native or endemic: ${line(a.designated_native_records, a.designated_records)}.</p>
+        <p class="sub">Unique country-taxon pairs: ${line(a.designated_unique_native, a.designated_unique_taxa)}. Species-level records: ${line(a.designated_species_native, a.designated_species_records)}.</p>
+      </section>
+      <section class="figure-panel unchecked">
+        <p class="figure-kicker">Still only a report or a recognition</p>
+        <p class="big">${a.recognised_records + a.reported_records} records</p>
+        <p class="sub">${a.recognised_records} recognised on a government page. ${a.reported_records} reported only by Lim et al. (2013).</p>
+        <p class="sub">${a.recognised_countries} countries have recognition and no instrument. ${a.reported_countries} rest entirely on Lim et al.</p>
+      </section>
+    </div>
+    <p>One taxon can appear under several titles. Paraguay’s <i>Acrocomia totai</i> is recorded as flower, plant and fruit, and Argentina’s ceibo is recorded as flower and tree. After repeated country-taxon pairs are removed, the records whose government or legal page was read are native or endemic in ${line(a.documents_read_unique_native, a.documents_read_unique_taxa)}. The Lim-only reports are native or endemic in ${line(a.reported_unique_native, a.reported_unique_taxa)}. Those two shares describe the audit so far. They are not a contrast between two kinds of emblem.</p>
+    <p>A genus counts as native if any species is native. Among records whose page was read, the species-level result is ${line(a.documents_read_species_native, a.documents_read_species_records)}. Among designated records alone, it is ${line(a.designated_species_native, a.designated_species_records)}. Singapore’s orchid is a grex, so it is outside that species count. Including the grex gives 32 of 39.</p>`;
+  } catch (err) {
+    box.textContent = "The audit figures could not be loaded.";
+    console.error(err);
+  }
+}
+
 async function showReport() {
   const main = document.getElementById("report");
   try {
@@ -60,7 +93,10 @@ async function showReport() {
 }
 
 async function show() {
-  if (document.getElementById("report")) return showReport();
+  if (document.getElementById("report")) {
+    await showAudit();
+    return showReport();
+  }
   const [name, anchor] = decodeURIComponent(location.hash.slice(1)).split("/");
   const doc = DOCS.includes(name) ? name : "methodology";
   const main = document.getElementById("doc");

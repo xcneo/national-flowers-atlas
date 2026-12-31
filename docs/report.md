@@ -1,31 +1,33 @@
-# National plant emblems: official status and nativity
+# National plant emblems: designation and nativity
 
-30 December 2026. Figures are from atlas version 2.0.0 after the source check described below.
+31 December 2026. Figures are from atlas version 2.1.0.
 
 ## Question
 
-For each national plant emblem, two questions are kept apart. Has a state officially designated the plant? Is the plant native to that country?
+For each national plant emblem, two questions are kept apart. Has a state designated the plant? Is the plant native to that country?
 
 ## Method
 
-The atlas covers 199 countries and territories. Lim, Tan and Tan (2013), *Official Biological Emblems of the World*, is a lead, not proof. A record counts as independently checked only when a constitution, statute, legislative resolution, executive instrument, or government page was opened and read. Wikipedia and news reports are not proof. Where Lim et al. remain the only source read, the record is labelled **Reported official, not independently verified**. That reliance is stated here once. The citations stay in the dataset.
+The atlas covers 199 countries and territories. Lim, Tan and Tan (2013), *Official Biological Emblems of the World*, is a lead. A record is **designated** only when a constitution, statute, legislative resolution or executive instrument was read, or a government page describing such an instrument was read. A government page that names a national plant, without an instrument, is **recognised**. Recognition is not designation. Where Lim et al. remain the only source read, the record is **reported**. A report is not a finding that the plant is official. Wikipedia and news reports are not proof.
 
 Ten countries whose plant records rested only on Lim et al. were checked in official languages: Chile (Spanish), Iceland (Icelandic), Thailand (Thai), Jordan (Arabic), South Korea (Korean), Latvia (Latvian), Sri Lanka (Sinhala and English), India (English), Finland (English, on a Foreign Ministry site) and Greece (Greek). Each source note below gives the link, date, issuing body, original wording and an English translation. Translations marked as working translations are not official translations.
 
-Nativity follows Plants of the World Online. If POWO lists the plant as native to the country, it is classified as native. A genus counts if at least one of its species is native there. The atlas reads the World Checklist of Vascular Plants extract published by POWO (version 16, extracted 4 June 2026). Existing Kew results that already follow this rule were kept. Spot-checks of doubtful records on POWO did not change any class.
+Nativity follows Plants of the World Online. If POWO lists the plant as native to the country, it is classified as native. A genus counts if at least one of its species is native there. Species-level results are given separately, because a genus rule can pass in a large country even when the plant people have in mind is unclear. The atlas reads the World Checklist of Vascular Plants extract published by POWO (version 16, extracted 4 June 2026).
 
 ## Findings
 
-After the check, 81 countries have at least one record counted as official, covering 137 plant records.
+This is an audit of how far checking has got. Records with a findable instrument or government page are not a random sample. States with searchable legal gazettes may differ from those without.
 
-- 47 records were independently checked: 16 statutory, 21 executive and 10 administrative. Of these, 40 are native or endemic (85%).
-- 90 records (66%) remain reported official, not independently verified. Of these, 63 are native or endemic (70%).
-- 30 countries have at least one checked record. In 21 of them, every counted emblem is native or endemic.
-- 51 countries still rest entirely on unverified records. In 31 of them, every counted emblem is native or endemic.
-- Across all 81 countries, 52 (64%) have only native or endemic emblems. Country classes are 7 endemic, 45 native, 12 mixed, 14 not native and 3 cultivated.
-- Five countries mix checked and unchecked records: Bangladesh, Bhutan, Guatemala, Latvia and Mexico.
+- 23 countries have at least one designated record, covering 37 records. Of these, 32 are native or endemic. The instrument itself was read for 21 of the 23. Guatemala and Taiwan rest on a government page describing an instrument. Those instruments were not opened.
+- 7 countries have government recognition and no instrument identified, covering 10 records.
+- 51 countries rest entirely on Lim et al. (2013), covering 90 records.
+- Added together, these three classes are 81 countries with a designation, recognition or report.
+- One taxon can hold several titles. Paraguay’s *Acrocomia totai* is recorded as flower, plant and fruit. Argentina’s ceibo is recorded as flower and tree. Paraguay’s lapacho law is one designation scored as two genera, *Handroanthus* and *Tabebuia*.
+- After repeated country-taxon pairs are removed, 35 designated taxa remain, and 30 are native or endemic (86%). Among records whose government or legal page was read, 38 of 45 unique taxa are native or endemic (84%). Among Lim-only reports, 62 of 89 unique taxa are native or endemic (70%). Those last two shares describe the audit so far. They are not a contrast between two kinds of emblem.
+- Species-level results are stricter than the genus rule. Of 29 designated species records, 24 are native or endemic (83%). Of 38 species records whose government or legal page was read, 32 are native or endemic (84%). Singapore’s recognised orchid is a grex, not a species. Counting that grex with the species records gives 32 of 39.
+- In 17 of the 23 designated countries, every designated, recognised or reported emblem is native or endemic.
 
-Of the ten countries checked, Chile, Iceland and Thailand have a decree, parliamentary resolution or cabinet resolution. Jordan, South Korea, Latvia’s oxeye daisy, Sri Lanka and India’s tree and fruit have government recognition. Finland was moved from official to public vote: the Foreign Ministry’s site says the symbols came from public polls, and Lim et al. had reported them as official. Greece remains unverified. The Presidency describes laurel on the national emblem, which does not designate a national flower or tree.
+Of the ten countries checked, Chile, Iceland and Thailand have a decree, parliamentary resolution or cabinet resolution. Jordan, South Korea, Latvia’s oxeye daisy, and India’s tree and fruit have government recognition, not a designating instrument identified here. Sri Lanka has a cabinet decision for the flower. Finland was moved from a Lim et al. report to public vote: the Foreign Ministry’s site says the symbols came from public polls. Greece remains a Lim et al. report. The Presidency describes laurel on the national emblem, which does not designate a national flower or tree.
 
 Conflicts kept in the record:
 
@@ -40,7 +42,7 @@ POWO spot-checks that matched the existing classes include *Cassia fistula* intr
 
 ## Limitations
 
-Most counted records are still unverified. A failed search is not proof that no instrument exists. The Thai Royal Gazette text of 2001 was not opened; the cabinet summary was. India’s archived portal pages are headed “National Tree” and “National Fruit”, but the body text describes the plants without repeating those titles. Several translations are working translations. Shared botanical regions can make a plant count as native even when the checklist does not name the country itself. The genus rule is the one stated above. It was not retested under other rules.
+Most records that Lim et al. call official are still only reports. A failed search is not proof that no instrument exists. Guatemala and Taiwan are designated from a government page that describes an instrument. Those instruments were not opened. The Thai Royal Gazette text of 2001 was not opened; the cabinet summary was. India’s archived portal pages are headed “National Tree” and “National Fruit”, but the body text describes the plants without repeating those titles. Several translations are working translations. Shared botanical regions can make a plant count as native even when the checklist does not name the country itself. The genus rule is the one stated above. Species-level results are reported beside it.
 
 ## Sources
 
@@ -68,26 +70,27 @@ The PDF text extraction is imperfect. The flower sentence is readable. The 2001 
 **Jordan.** Ministry of Foreign Affairs, undated page “دلائل رمزية”; site copyright 2026. https://www.mfa.gov.jo/ar/contents/symbolic-clues  
 Original: “السوسنة السوداء (زهرة الأردن الوطنية)”. The same page says “الملول (شجرة الأردن الوطنية)”.  
 Working translation: “The black iris (Jordan’s national flower).” “Al-mallul (Jordan’s national tree).”  
-The page does not give a scientific name. Reading الملول as a kind of oak is uncertain.
+The page does not give a scientific name. Reading الملول as a kind of oak is uncertain. This is recognition. No decree was found.
 
 **South Korea.** Ministry of the Interior and Safety, national symbols page, undated. https://www.mois.go.kr/frt/sub/a06/b08/nationalIcon/screen.do  
 Original: “우리나라의 국가상징으로는 태극기(국기), 애국가(국가), 무궁화(국화), 국새(나라도장), 나라문장 등이 있다.”  
-Working translation: “Korea’s national symbols include the Taegeukgi (national flag), the Aegukga (national anthem), the mugunghwa (national flower), the national seal and the national emblem.”
+Working translation: “Korea’s national symbols include the Taegeukgi (national flag), the Aegukga (national anthem), the mugunghwa (national flower), the national seal and the national emblem.”  
+This is recognition. No designating statute was found.
 
 **Latvia.** Ministry of Smart Administration and Regional Development, published 2 February 2015. https://www.varam.gov.lv/lv/jaunums/latvijas-nacionalais-augs  
 Original: “Latvijas nacionālais augs ir pīpene (Leucanthemum vulgare) jeb tautā saukta margrietiņa.”  
 Working translation: “Latvia’s national plant is the oxeye daisy (Leucanthemum vulgare), popularly called margrietiņa.”  
-The oak and lime were not named on this page.
+The oak and lime were not named on this page. The daisy record is recognition. No designating instrument was identified.
 
 **Sri Lanka.** Office of the Cabinet of Ministers, cabinet decision of 10 June 2015, English briefing. https://www.cabinetoffice.gov.lk/cab/index.php?Itemid=49&dID=6113&id=16&lang=en&option=com_content&view=article  
 Wording read: the flower Manel was declared the national flower in 1986, and the cabinet approved the scientific name “Nymphaea Nouchali Burm.f”.  
 Government of Sri Lanka, country overview, copyright 2024. https://www.gov.lk/sri-lanka/country-overview  
 Wording read: “The Ironwood (Na Tree), botanically known as "Mesua Nagassarium" was declared the National Tree on 26th February 1986.” And: “The "Nil Mahanel" flower, botanically known as "Nymphaea stellata" was declared the National Flower of Sri Lanka on 26th February 1986.”  
-A Sinhala cabinet page was opened earlier; the English briefing is the text quoted here. The 1986 paper was not opened.
+A Sinhala cabinet page was opened earlier; the English briefing is the text quoted here. The 1986 paper was not opened. The tree record rests on the government overview page.
 
 **India.** Know India, National Portal of India, archived pages headed National Tree and National Fruit. https://web.archive.org/web/20100418030826/http://india.gov.in/knowindia/national_tree.php and https://web.archive.org/web/20100820044013/http://india.gov.in/knowindia/national_fruit.php  
 Tree wording: “Indian fig tree, Ficus bengalensis”. Fruit wording: the page describes “Mangifera indica”, the mango.  
-The lotus conflict uses the archived Know India flower page and the Rajya Sabha answer of 10 July 2019, already in the dataset. A Hindi government page was not successfully read.
+These pages are recognition. The lotus conflict uses the archived Know India flower page and the Rajya Sabha answer of 10 July 2019, already in the dataset. A Hindi government page was not successfully read.
 
 **Finland.** thisisFINLAND, produced by the Ministry for Foreign Affairs, August 2014. https://finland.fi/life-society/iconic-finnish-nature-symbols-stand-out/  
 Wording read: “Finland’s seven magnificent national nature symbols received their status through a series of public polls”. The page names the lily-of-the-valley (*Convallaria majalis*) as the national flower and says the winner of the national-tree vote, the silver birch (*Betula pendula*), was announced in 1988.

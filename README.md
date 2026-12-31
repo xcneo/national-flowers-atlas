@@ -2,12 +2,12 @@
 
 A sourced dataset and interactive map of national plant emblems (flowers, trees, fruits and crops) around the world. It keeps two questions apart:
 
-1. Has a government officially designated this plant?
+1. Has a government designated this plant?
 2. Is the plant native to that country?
 
-## What "official" means
+## Designation, recognition and report
 
-Lim et al. (2013) are a lead, not proof. Records whose only source read is that survey are labelled "Reported official, not independently verified" and have `designation_basis` set to `unspecified`. The [methodology](docs/methodology.md) explains this once. Current counts are in [`data/processed/summary.json`](data/processed/summary.json). The short report and infographic are on the [Findings](findings.html) page.
+A record is `designated` only when a designating instrument was read, or a government page describing one was read. A government page that names a national plant, without an instrument, is `recognised`. Recognition is not designation. Lim et al. (2013) are a lead. Where that survey is still the only source read, the record is `reported`, not official. The headline count is the designated countries. Added together, the three classes are countries with a designation, recognition or report. Current counts are in [`data/processed/summary.json`](data/processed/summary.json). The short report is on the [Findings](findings.html) page.
 
 ## Use the data
 
@@ -62,10 +62,10 @@ Then update the version details in `data/raw/release.json`.
 
 ## Citation
 
-Neo Xuan Che (2026). National Plants Atlas (version 2.0.0) [Data set].
+Neo Xuan Che (2026). National Plants Atlas (version 2.1.0) [Data set].
 
 Please also cite Lim, Tan & Tan (2013) and the World Checklist of Vascular Plants. Full references, the source register and acknowledgements are on the [References](references.html) page and in [docs/sources.md](docs/sources.md).
 
 ## Licence
 
-See [LICENSE](LICENSE).
+The original atlas material is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [LICENSE](LICENSE). Third-party material keeps its own terms.

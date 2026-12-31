@@ -17,11 +17,12 @@ from collections import Counter, defaultdict
 from common import RAW, ROOT, SEP, UNRESOLVABLE_RANKS, Checklist, read_csv, read_json, split
 from docs_builder import build_docs
 from geometry import lighten
-from schema import COUNTRY_FIELDS, DESIGNATION_FIELDS, EVIDENCE_FIELDS, TABLES, TAXA_FIELDS, VOCAB
+from schema import COUNTRY_FIELDS, COUNTED_STATUS, DESIGNATION_FIELDS, EVIDENCE_FIELDS, TABLES, TAXA_FIELDS, VOCAB
 
 NATIVE = {"native", "endemic"}
 FOREIGN = {"introduced", "not_native", "cultivated"}
 BASIS_ORDER = ["statutory", "executive_instrument", "administrative", "unspecified"]
+STATUS_ORDER = ["designated", "recognised", "reported"]
 RULE_TEXT = {
     "species_endemic": "Endemic under the species-level rule",
     "species_native": "Native under the species-level rule",
@@ -278,20 +279,21 @@ def compute(raw):
     countries = []
     for row in raw["countries"]:
         code = row["country_code"]
-        official = [r for r in records if r["country_code"] == code and r["official_status"] == "official"]
-        bases = {r["designation_basis"] for r in official}
+        counted = [r for r in records if r["country_code"] == code and r["official_status"] in COUNTED_STATUS]
+        bases = {r["designation_basis"] for r in counted}
+        present = {r["official_status"] for r in counted}
         c = {f[0]: row.get(f[0], "") for f in COUNTRY_FIELDS}
         c.update(
-            official_status="official" if official else row["recorded_status"],
+            official_status=next((status for status in STATUS_ORDER if status in present), row["recorded_status"]),
             evidence_type=sources[row["source_id"]]["evidence_type"],
             supporting_source_ids=split(row["supporting_source_ids"]),
-            official_designations=len({r["designation_id"] for r in official}),
-            official_records=len(official),
-            has_official_flower=any(r["designation_type"] == "flower" for r in official),
+            counted_designations=len({r["designation_id"] for r in counted}),
+            counted_records=len(counted),
+            has_designated_flower=any(r["designation_type"] == "flower" and r["official_status"] == "designated" for r in counted),
             strongest_basis=next((b for b in BASIS_ORDER if b in bases), ""),
-            official_emblems=[f"{r['plant_name']} ({r['accepted_taxon'] or r['scientific_name']})" for r in official],
-            country_nativity=combine(r["nativity_status"] for r in official),
-            mixed_basis=mixed_basis(official),
+            counted_emblems=[f"{r['plant_name']} ({r['accepted_taxon'] or r['scientific_name']})" for r in counted],
+            country_nativity=combine(r["nativity_status"] for r in counted),
+            mixed_basis=mixed_basis(counted),
             botanical_regions=sorted(crosswalk.of(code)),
         )
         countries.append(c)
@@ -304,24 +306,76 @@ def compute(raw):
                           "wcvp_status": t["taxon_status"], "family": t["family"], "hybrid_formula": t["hybrid_formula"],
                           "ipni_id": t["ipni_id"], "powo_url": powo(t), "synonym_count": len(syn), "synonyms": syn})
 
-    official = [r for r in records if r["official_status"] == "official"]
+    counted = [r for r in records if r["official_status"] in COUNTED_STATUS]
+    designated = [r for r in counted if r["official_status"] == "designated"]
+    recognised = [r for r in counted if r["official_status"] == "recognised"]
+    reported = [r for r in counted if r["official_status"] == "reported"]
+    documents_read = designated + recognised
     tally = lambda rows, field, vocab: {k: sum(r[field] == k for r in rows) for k in VOCAB[vocab]}
+
+    def unique_taxa(rows):
+        seen, out = set(), []
+        for row in rows:
+            key = (row["country_code"], row["wcvp_id"] or row["scientific_name"])
+            if key in seen:
+                continue
+            seen.add(key)
+            out.append(row)
+        return out
+
+    def native_count(rows):
+        return sum(r["nativity_status"] in NATIVE for r in rows)
+
+    designated_unique = unique_taxa(designated)
+    documents_unique = unique_taxa(documents_read)
+    reported_unique = unique_taxa(reported)
+    designated_species = [r for r in designated if r["taxon_rank"] == "species"]
+    documents_species = [r for r in documents_read if r["taxon_rank"] == "species"]
     summary = {
         "countries": len(countries),
         "entity_type": tally(countries, "entity_type", "entity_type"),
         "official_status": tally(countries, "official_status", "official_status"),
         "country_nativity": tally(countries, "country_nativity", "country_nativity"),
         "mixed_basis": tally(countries, "mixed_basis", "mixed_basis"),
-        "countries_with_official_flower": sum(c["has_official_flower"] for c in countries),
-        "official_designations": len({r["designation_id"] for r in official}),
-        "official_records": len(official),
-        "other_records": len(records) - len(official),
-        "record_nativity": tally(official, "nativity_status", "nativity_status"),
-        "record_basis": tally(official, "designation_basis", "designation_basis"),
-        "record_type": tally(official, "designation_type", "designation_type"),
-        "countries_reported_by_lim_only": sum(c["strongest_basis"] == "unspecified" for c in countries),
-        "genus_records": sum(r["taxon_rank"] == "genus" for r in official),
-        "shared_region_records": sum(r["shared_region_only"] for r in official),
+        "countries_with_designated_flower": sum(c["has_designated_flower"] for c in countries),
+        "counted_designations": len({r["designation_id"] for r in counted}),
+        "counted_records": len(counted),
+        "other_records": len(records) - len(counted),
+        "record_nativity": tally(counted, "nativity_status", "nativity_status"),
+        "record_basis": tally(counted, "designation_basis", "designation_basis"),
+        "record_type": tally(counted, "designation_type", "designation_type"),
+        "record_status": {k: sum(r["official_status"] == k for r in counted) for k in COUNTED_STATUS},
+        "genus_records": sum(r["taxon_rank"] == "genus" for r in counted),
+        "shared_region_records": sum(r["shared_region_only"] for r in counted),
+        "audit": {
+            "designated_records": len(designated),
+            "recognised_records": len(recognised),
+            "reported_records": len(reported),
+            "designated_countries": sum(c["official_status"] == "designated" for c in countries),
+            "designated_countries_instrument": sum(
+                c["official_status"] == "designated" and any(
+                    r["country_code"] == c["country_code"] and r["evidence_type"] != "government_page" for r in designated)
+                for c in countries),
+            "designated_countries_page_only": sum(
+                c["official_status"] == "designated" and all(
+                    r["evidence_type"] == "government_page" for r in designated if r["country_code"] == c["country_code"])
+                for c in countries),
+            "recognised_countries": sum(c["official_status"] == "recognised" for c in countries),
+            "reported_countries": sum(c["official_status"] == "reported" for c in countries),
+            "designated_native_records": native_count(designated),
+            "designated_unique_taxa": len(designated_unique),
+            "designated_unique_native": native_count(designated_unique),
+            "designated_species_records": len(designated_species),
+            "designated_species_native": native_count(designated_species),
+            "documents_read_records": len(documents_read),
+            "documents_read_unique_taxa": len(documents_unique),
+            "documents_read_unique_native": native_count(documents_unique),
+            "documents_read_species_records": len(documents_species),
+            "documents_read_species_native": native_count(documents_species),
+            "reported_unique_taxa": len(reported_unique),
+            "reported_unique_native": native_count(reported_unique),
+            "repeated_country_taxon_records": len(counted) - len(unique_taxa(counted)),
+        },
     }
     return {"release": raw["release"], "summary": summary,
             "countries": countries, "designations": records, "taxa": taxa_rows, "evidence": evidence,

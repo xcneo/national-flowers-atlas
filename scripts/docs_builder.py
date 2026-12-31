@@ -56,7 +56,7 @@ def dictionary(r):
         out += table(["Field", "Layer", "Type", "Required", "Definition"],
                      [(f"`{f}`", layer, f"[{t}](#{t})" if t in VOCAB else t, "yes" if req else "no", d) for f, layer, t, req, d in fields])
     out += ("## Input-only fields\n\n"
-            "- `recorded_status` in `data/raw/countries.csv`: the curated status. The build sets `official` whenever an official record exists.\n"
+            "- `recorded_status` in `data/raw/countries.csv`: the curated status. The build sets `designated`, `recognised` or `reported` from the designation records, in that order.\n"
             "- `name_authority_hint` in `data/raw/designations.csv`: the author citation used to choose between identical WCVP names.\n"
             "- `wgsrpd_level4_units` and `note` in `data/raw/region_crosswalk.csv`: the units WGSRPD places in the region and the reason for any special treatment.\n"
             "- Files in `data/raw/wcvp/` keep the original WCVP columns.\n\n")
@@ -70,19 +70,18 @@ def dictionary(r):
 
 def methodology(r):
     s, rel = r["summary"], r["release"]
-    official = [d for d in r["designations"] if d["official_status"] == "official"]
+    counted = [d for d in r["designations"] if d["official_status"] in ("designated", "recognised", "reported")]
     names = {c["country_code"]: c["country"] for c in r["countries"]}
-    usa = next(d for d in official if d["country_code"] == "USA")
+    usa = next(d for d in counted if d["country_code"] == "USA")
     out = f"# Methodology\n\nVersion {rel['version']}, {rel['date']}.\n\n"
-    out += ("The atlas asks two separate questions about each national plant emblem: whether a state has officially "
-            "designated it, and whether the plant is native to that country.\n\n")
+    out += ("The atlas asks two separate questions about each national plant emblem: whether a state has designated it, "
+            "and whether the plant is native to that country.\n\n")
 
-    lim, total = s["record_basis"]["unspecified"], s["official_records"]
-    b = s["record_basis"]
-    out += ("**What \"official\" means here.** Lim, Tan and Tan (2013) are a lead, not proof. "
-            "Where that survey is still the only source read, the record is labelled "
-            "\"Reported official, not independently verified\" and marked `unspecified`. "
-            f"That applies to {lim} of the {total} records coded `official` ({share(lim, total)}). "
+    a = s["audit"]
+    out += ("**Designation, recognition and report are different.** A record is `designated` only when a constitution, statute, legislative resolution or executive instrument was read, "
+            "or a government page describing such an instrument was read. A government page that names a national plant, without an instrument, is `recognised`. "
+            "Recognition is not designation. Lim, Tan and Tan (2013) are a lead. Where that survey is still the only source read, the record is `reported`, not official. "
+            f"This release has {a['designated_records']} designated records, {a['recognised_records']} recognised records and {a['reported_records']} reported records. "
             "Wikipedia and news reports are not treated as proof.\n\n")
 
     out += ("## Evidence and inference\n\nEvery record keeps four steps apart, so a reader can disagree with one step without losing the others.\n\n"
@@ -104,39 +103,44 @@ def methodology(r):
             "Wikipedia and other popular lists are used only to document unofficial claims. They never establish official status. "
             "Where a government source disagrees with Lim et al., the disagreement is recorded and the status follows the source that was read.\n\n"
             + vocab("official_status", s["official_status"])
-            + "A country with at least one official record is `official`, even if another of its emblems is disputed. "
-              f"In {s['countries_reported_by_lim_only']} of these {s['official_status']['official']} countries, every counted record is reported official, not independently verified. "
-              "Their `strongest_basis` is `unspecified`. "
-              "Every country that is neither `official` nor `none` carries an `uncertainty_reason` and an explanation.\n\n")
+            + "A country is `designated` if any record has a designating instrument, or a government page describing one, `recognised` if it has recognition and no instrument, and `reported` if every counted record rests only on Lim et al. "
+              f"Those classes cover {a['designated_countries']}, {a['recognised_countries']} and {a['reported_countries']} countries. "
+              f"Of the {a['designated_countries']} designated countries, the instrument itself was read for {a['designated_countries_instrument']}. "
+              f"{a['designated_countries_page_only']} rest on a government page describing an instrument. "
+              "Added together, the three classes are countries with a designation, recognition or report. "
+              "Every country that is neither `designated` nor `none` carries an `uncertainty_reason` and an explanation.\n\n")
 
-    out += ("### Basis of designation\n\n`designation_basis` records what kind of act created the designation. `evidence_type` records what kind of document was read. "
-            "The two can differ: Australia's wattle was proclaimed by the Governor-General (`executive_instrument`), and the evidence read was a government page describing that proclamation.\n\n"
+    b = s["record_basis"]
+    out += ("### Basis of designation\n\n`designation_basis` records what kind of act is claimed. `evidence_type` records what kind of document was read. "
+            "The two can differ: Taiwan's plum blossom is recorded from a presidential page describing a 1964 Executive Yuan designation. The instrument itself was not opened.\n\n"
             + vocab("designation_basis", s["record_basis"])
-            + f"Counts are official records. {b['statutory'] + b['executive_instrument']} have an identified instrument, "
-              f"{b['administrative']} rest on recognition by a government body, and {lim} remain unverified. "
-              "To analyse only records with an identified instrument, filter `designation_basis` to `statutory` and `executive_instrument`.\n\n")
+            + f"Counts are designated, recognised and reported records. {a['designated_records']} are designated: an instrument was read, or a government page describing one. "
+              f"{b['administrative']} rest on recognition by a government body, and {b['unspecified']} remain reports from Lim et al. alone. "
+              "To analyse only designated records, filter `official_status` to `designated`.\n\n")
 
     out += (f"## Taxonomy\n\nNames are resolved against the World Checklist of Vascular Plants (WCVP), version {rel['wcvp']['version']}. "
             "Matching ignores case and the hybrid sign. An accepted name is preferred over a synonym. If identical names point to different taxa, an author citation must be supplied. "
             "Accepted names, authorities and synonyms are listed in `data/processed/taxa.csv`.\n\n"
-            + vocab("identification_basis", Counter(d["identification_basis"] for d in official)))
+            + vocab("identification_basis", Counter(d["identification_basis"] for d in counted)))
     alts = [d for d in r["designations"] if d["alternative_taxon"]]
     out += "Where another identification is plausible, both are scored:\n\n" + table(
         ["Country", "Emblem", "Taxon used", "Result", "Alternative", "Result"],
         [(d["country"], d["plant_name"], d["scientific_name"], nice(d["nativity_status"]), d["alternative_taxon"], nice(d["alternative_nativity"])) for d in alts])
 
-    out += (f"## Nativity\n\nThe {s['official_designations']} official designations produce {total} records. "
+    total = s["counted_records"]
+    out += (f"## Nativity\n\nThe {s['counted_designations']} designated, recognised and reported designations produce {total} records. "
             "One designation can cover several taxa, and one taxon can hold several titles in the same country, so counts of records are not counts of distinct plants. "
+            f"Removing repeated country-taxon pairs leaves {a['designated_unique_taxa']} designated taxa, {a['documents_read_unique_taxa']} taxa whose government or legal page was read, and {a['reported_unique_taxa']} reported taxa. "
             "Nativity follows Plants of the World Online (POWO). The atlas reads the World Checklist of Vascular Plants extract that POWO publishes. "
             "If POWO lists the plant as native to the country, it is classified as native. "
-            "A genus counts as native if at least one of its species is native there. "
+            "A genus counts as native if at least one of its species is native there. Species-level results are reported separately, because a genus can pass that rule in a large country even when the plant people have in mind is unclear. "
             "Records flagged as doubtful are ignored. A region where the taxon is native but now extinct still counts as native. "
             "If the whole native range lies inside the country, the record is labelled endemic.\n\n"
             + vocab("nativity_status", s["record_nativity"])
             + "- A hybrid with a wild native range in WCVP is scored like any other species. Only hybrids and cultigens without one are `cultivated`.\n"
               "- A named cultivar or form is scored from the range of its species.\n\n")
 
-    out += ("### Country-level class and mixed results\n\nOnly official records are combined. Unresolved records are ignored unless all records are unresolved.\n\n"
+    out += ("### Country-level class and mixed results\n\nOnly designated, recognised and reported records are combined. Unresolved records are ignored unless all records are unresolved.\n\n"
             + vocab("country_nativity", s["country_nativity"])
             + "`mixed` can arise in two ways, and `mixed_basis` says which. Separate emblems, such as a native flower and an introduced fruit, are separate designations. "
               "A single emblem that names several taxa, such as Grenada's two bougainvillea species, is one designation with several records.\n\n"
@@ -154,7 +158,7 @@ def methodology(r):
             "3. A territory does not inherit a region in which it holds only a small outlying or disputed part.\n"
             "4. Overseas territories with their own ISO code, such as Greenland or Réunion, are not counted for the administering state. Integral island regions without their own code, such as the Canary Islands and Hawaii, are counted.\n"
             "5. A species is endemic only if none of its native regions includes any other territory.\n\n"
-            f"{s['shared_region_records']} official records rest only on shared regions.\n\n### Shared regions\n\n"
+            f"{s['shared_region_records']} designated, recognised or reported records rest only on shared regions.\n\n### Shared regions\n\n"
             + table(["Code", "Region", "Territories"], [(g[0]["region_code"], g[0]["region_name"], ", ".join(names.get(x["country_code"], x["country_code"]) for x in g if x["relation"] == "shared")) for g in shared])
             + "### Excluded parts\n\n" + table(["Region", "Territory", "Reason"], [(x["region_name"], names.get(x["country_code"], x["country_code"]), x["note"]) for x in excluded]))
 
@@ -198,25 +202,27 @@ def sources(r):
 
 def limitations(r):
     s = r["summary"]
-    official = [d for d in r["designations"] if d["official_status"] == "official"]
-    inferred = sum(d["identification_basis"] in ("compiler_best_guess", "inferred_from_vernacular", "reinterpreted") for d in official)
+    counted = [d for d in r["designations"] if d["official_status"] in ("designated", "recognised", "reported")]
+    inferred = sum(d["identification_basis"] in ("compiler_best_guess", "inferred_from_vernacular", "reinterpreted") for d in counted)
     reasons = Counter(c["uncertainty_reason"] for c in r["countries"])
     out = "# Limitations\n\n"
-    lim, total = s["record_basis"]["unspecified"], s["official_records"]
-    out += (f"## Designations\n\n- {lim} of {total} official records still rest only on Lim et al. (2013). "
-            "The method explains how those records are labelled.\n"
+    a = s["audit"]
+    out += (f"## Designations\n\n- {a['reported_records']} records still rest only on Lim et al. (2013). They are `reported`, not official.\n"
+            f"- {a['recognised_records']} records rest on a government page. Recognition is not designation.\n"
+            f"- Of {a['designated_countries']} designated countries, the instrument itself was read for {a['designated_countries_instrument']}. Guatemala and Taiwan rest on a government page describing an instrument. Those instruments were not opened.\n"
+            "- Records whose instrument or government page could be found are not a random sample. States with searchable gazettes may differ from those without.\n"
             f"- The {s['official_status']['none']} countries classed as `none` rely on replies given in 2011-2012. Later designations were searched for selectively, so some may be missing.\n"
             f"- {s['official_status']['unconfirmed']} entities are unconfirmed. This is an absence of evidence.\n"
             "- Lim et al. do not publish the content of conflicting replies.\n"
             "- Unofficial claims are a selection. Many countries have other popular emblems that are not listed.\n"
             "- Subnational emblems are out of scope.\n\n")
-    out += (f"## Taxonomy and nativity\n\n- {inferred} official records depend on an inferred or revised identification.\n"
+    out += (f"## Taxonomy and nativity\n\n- {inferred} designated, recognised or reported records depend on an inferred or revised identification.\n"
             "- WCVP is one taxonomic opinion. National floras may accept different names or ranges.\n"
-            f"- {s['shared_region_records']} official records are native only on the evidence of a region shared with other territories. Endemism cannot be detected inside such regions.\n"
+            f"- {s['shared_region_records']} designated, recognised or reported records are native only on the evidence of a region shared with other territories. Endemism cannot be detected inside such regions.\n"
             "- `not_native` means WCVP has no record in the country. WCVP's coverage of introduced plants is less complete than its coverage of native plants.\n"
             "- A genus is native if at least one of its species is native. That can hold even when the plants people have in mind are introduced.\n"
             "- Cultivated crops and ornamental forms are scored from the wild range of their species.\n\n")
-    out += "## Countries with uncertain status\n\nThis section covers countries whose overall status is uncertain. Unverified official records are not listed here.\n\n" + table(["Reason", "Definition", "Countries"], [(f"`{k}`", v, reasons.get(k, 0)) for k, v in VOCAB["uncertainty_reason"].items()])
+    out += "## Countries with uncertain status\n\nThis section covers countries whose overall status is uncertain. Reported and recognised records are listed with their countries.\n\n" + table(["Reason", "Definition", "Countries"], [(f"`{k}`", v, reasons.get(k, 0)) for k, v in VOCAB["uncertainty_reason"].items()])
     out += table(["Country", "Status", "Explanation"], [(c["country"], nice(c["official_status"]), c["status_explanation"])
                  for c in sorted(r["countries"], key=lambda c: (c["official_status"], c["country"])) if c["uncertainty_reason"]])
     return out

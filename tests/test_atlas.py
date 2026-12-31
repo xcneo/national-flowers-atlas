@@ -98,7 +98,10 @@ class Release(unittest.TestCase):
         self.assertEqual(s["countries"], 199)
         self.assertEqual(sum(s["official_status"].values()), s["countries"])
         self.assertEqual(sum(s["country_nativity"].values()), s["countries"])
-        self.assertEqual(s["countries"] - s["country_nativity"]["not_applicable"], s["official_status"]["official"])
+        counted = s["official_status"]["designated"] + s["official_status"]["recognised"] + s["official_status"]["reported"]
+        self.assertEqual(s["countries"] - s["country_nativity"]["not_applicable"], counted)
+        self.assertEqual(s["record_status"]["reported"], s["audit"]["reported_records"])
+        self.assertNotIn("official", s["official_status"])
 
     def test_detects_faults(self):
         self.assertIn("Duplicate designation", self.broken(lambda r: r["designations"].append(dict(r["designations"][0]))))

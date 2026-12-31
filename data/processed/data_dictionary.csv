@@ -3,20 +3,20 @@ data/country_records.csv,country_code,id,code,true,ISO 3166-1 alpha-3 code. Koso
 data/country_records.csv,country,id,text,true,Short English name of the country or territory.
 data/country_records.csv,entity_type,id,entity_type,true,Relationship of the entity to the United Nations.
 data/country_records.csv,baseline_2013,source,baseline_2013,true,Outcome recorded by Lim et al. (2013).
-data/country_records.csv,official_status,result,official_status,true,"Single overall status. official whenever at least one official record exists. When strongest_basis is unspecified, every such record is reported official, not independently verified."
-data/country_records.csv,uncertainty_reason,interpretation,uncertainty_reason,false,Category explaining a status other than official or none.
+data/country_records.csv,official_status,result,official_status,true,"Single overall status. designated if a designating instrument was read, or a government page describing one was read; otherwise recognised if a government page names the emblem and no instrument was identified; otherwise reported if the only source is Lim et al. (2013)."
+data/country_records.csv,uncertainty_reason,interpretation,uncertainty_reason,false,Category explaining a status other than designated or none.
 data/country_records.csv,status_explanation,interpretation,text,true,Explanation of the overall status.
 data/country_records.csv,source_id,source,id,true,Source for the overall status.
 data/country_records.csv,source_url,source,url,true,Link to that source.
 data/country_records.csv,source_locator,source,text,false,Location within that source.
 data/country_records.csv,evidence_type,source,evidence_type,true,Kind of document that supports the overall status.
 data/country_records.csv,supporting_source_ids,source,list,false,Other sources consulted.
-data/country_records.csv,official_designations,result,int,true,Number of distinct official designations.
-data/country_records.csv,official_records,result,int,true,Number of official taxon records.
-data/country_records.csv,has_official_flower,result,bool,true,True when at least one official flower record exists.
-data/country_records.csv,strongest_basis,result,designation_basis,false,"Most formal basis among official records, in the order statutory, executive_instrument, administrative, unspecified."
-data/country_records.csv,official_emblems,result,list,false,Official records as 'plant name (accepted taxon)'.
-data/country_records.csv,country_nativity,result,country_nativity,true,Combined nativity of the official records.
+data/country_records.csv,counted_designations,result,int,true,"Number of distinct designated, recognised or reported designations."
+data/country_records.csv,counted_records,result,int,true,"Number of designated, recognised or reported taxon records."
+data/country_records.csv,has_designated_flower,result,bool,true,True when at least one designated flower record exists.
+data/country_records.csv,strongest_basis,result,designation_basis,false,"Most formal basis among designated, recognised or reported records, in the order statutory, executive_instrument, administrative, unspecified."
+data/country_records.csv,counted_emblems,result,list,false,"Designated, recognised or reported records as 'plant name (accepted taxon)'."
+data/country_records.csv,country_nativity,result,country_nativity,true,"Combined nativity of the designated, recognised or reported records."
 data/country_records.csv,mixed_basis,result,mixed_basis,false,Where the disagreement behind a mixed class arises.
 data/country_records.csv,botanical_regions,interpretation,list,true,WGSRPD Level 3 codes assigned to the country.
 data/country_records.csv,notes,interpretation,text,false,Additional context.
@@ -35,8 +35,8 @@ data/processed/designations.csv,declared_designation,source,text,true,Title of t
 data/processed/designations.csv,declared_name,source,text,true,Name of the plant as worded by the source.
 data/processed/designations.csv,source_statement,source,text,true,"What the source says, without inference by the atlas."
 data/processed/designations.csv,designation_type,interpretation,designation_type,true,Standardised category of the emblem.
-data/processed/designations.csv,official_status,interpretation,official_status,true,"Standing of this designation. Only official, conflicting, public_vote and widely_cited occur at this level."
-data/processed/designations.csv,designation_basis,interpretation,designation_basis,true,"Nature of the act that established the designation, whether read directly or reported by a government source."
+data/processed/designations.csv,official_status,interpretation,official_status,true,"Standing of this record. designated, recognised and reported are kept apart. Recognition is not designation, and a Lim et al. report is not a finding that the plant is official."
+data/processed/designations.csv,designation_basis,interpretation,designation_basis,true,"Nature of the act claimed for the designation, whether read directly or only reported."
 data/processed/designations.csv,adopted_date,interpretation,date,false,"Date of adoption as YYYY, YYYY-MM or YYYY-MM-DD."
 data/processed/designations.csv,adopted_note,interpretation,text,false,Qualification of the adoption date.
 data/processed/designations.csv,scientific_name,interpretation,text,true,"Scientific name the atlas assigns to the designation, before resolution through WCVP."

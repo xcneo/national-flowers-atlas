@@ -9,8 +9,9 @@ const NATIVITY = {
   not_applicable: ["No counted emblem", "#d8d2c4"],
 };
 const STATUS = {
-  official: ["Official", "#2f5d7c"],
-  reported: ["Reported official, not independently verified", "#7d93b5"],
+  designated: ["Designated", "#2f5d7c"],
+  recognised: ["Recognised, instrument not identified", "#5d7f96"],
+  reported: ["Reported by Lim et al. only", "#7d93b5"],
   conflicting: ["Conflicting sources", "#c0642a"],
   public_vote: ["Public vote", "#9a5a8c"],
   widely_cited: ["Widely cited", "#a9c4a0"],
@@ -21,15 +22,13 @@ const BASIS = {
   statutory: "Statutory",
   executive_instrument: "Executive instrument",
   administrative: "Administrative recognition",
-  unspecified: "Reported official, not independently verified",
+  unspecified: "Reported by Lim et al. only",
   unofficial: "Unofficial",
 };
-const isReported = (r) => r.official_status === "official" && r.designation_basis === "unspecified";
-const countryStatus = (c) => (c.official_status === "official" && c.strongest_basis === "unspecified" ? "reported" : c.official_status);
+const COUNTED = new Set(["designated", "recognised", "reported"]);
+const countryStatus = (c) => c.official_status;
 function statusCounts() {
-  const s = atlas.summary;
-  return { official: s.official_status.official - s.countries_reported_by_lim_only, reported: s.countries_reported_by_lim_only,
-    ...Object.fromEntries(Object.entries(s.official_status).filter(([k]) => k !== "official")) };
+  return atlas.summary.official_status;
 }
 const andList = (items) => (items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`);
 const TYPE = { flower: "National flower", tree: "National tree", plant: "National plant", fruit: "National fruit", crop: "National crop" };
@@ -92,22 +91,19 @@ function bar(title, scale, keys, counts) {
 
 function renderFindings() {
   const s = atlas.summary;
-  const official = s.official_status.official;
-  const home = s.country_nativity.native + s.country_nativity.endemic;
-  const away = s.record_nativity.introduced + s.record_nativity.not_native;
+  const a = s.audit;
   const stats = [
     [s.countries, "countries and territories covered"],
-    [official, "have an emblem counted as official"],
-    [`${pct(home, official)}%`, `of those (${home} of ${official}) have only native plants`],
-    [away, `of ${s.official_records} plant records are introduced or not native`],
+    [a.designated_countries, "have a designated emblem"],
+    [a.recognised_countries, "have government recognition, and no instrument identified"],
+    [a.reported_countries, "rest only on Lim et al. (2013)"],
   ];
   $("stats").innerHTML = stats.map(([n, t]) => `<div class="stat"><b>${n}</b><span>${t}</span></div>`).join("");
-  const b = s.record_basis;
-  $("caveat").innerHTML = `<p><strong>What "official" means here.</strong> Records whose only source read is Lim et al. are labelled <b>reported official, not independently verified</b>. The method explains this once. <a href="methodology.html#methodology/designation%20status">Designation status</a></p>`;
+  $("caveat").innerHTML = `<p><strong>${a.designated_countries} countries have a designated emblem.</strong> Of these, the instrument itself was read for ${a.designated_countries_instrument}. Guatemala and Taiwan rest on a government page describing an instrument. Those instruments were not opened. A government page that only names an emblem is recognition, not designation. A Lim et al. report is a lead. Added together, the three classes are countries with a designation, recognition or report. <a href="methodology.html#methodology/designation%20status">Designation status</a></p>`;
   $("caveat").hidden = false;
   $("bars").innerHTML =
     bar(`Status of ${s.countries} countries and territories`, STATUS, Object.keys(STATUS), statusCounts()) +
-    bar(`Nativity in the ${official} countries with counted emblems`, NATIVITY, ["endemic", "native", "mixed", "not_native", "cultivated", "unresolved"], s.country_nativity);
+    bar("Nativity where an emblem is designated, recognised or reported", NATIVITY, ["endemic", "native", "mixed", "not_native", "cultivated", "unresolved"], s.country_nativity);
 }
 
 function sourceLink(id, url, locator) {
@@ -128,11 +124,11 @@ function chain(r) {
 function recordBlock(r) {
   const name = r.accepted_taxon || r.scientific_name;
   const t = taxa[r.wcvp_id];
-  const kind = r.official_status === "official" ? TYPE[r.designation_type] : `${STATUS[r.official_status][0]} · ${r.designation_type}`;
+  const kind = COUNTED.has(r.official_status) ? `${STATUS[r.official_status][0]} · ${TYPE[r.designation_type]}` : `${STATUS[r.official_status][0]} · ${r.designation_type}`;
   const date = r.adopted_date ? ` · ${esc(r.adopted_date.slice(0, 4))}` : "";
   const facts = [
     ["Declared as", `${esc(r.declared_name)} (${esc(r.declared_designation)})`],
-    ["Basis", (isReported(r) ? "" : `${BASIS[r.designation_basis]}. `) + esc(atlas.vocabularies.designation_basis[r.designation_basis])],
+    ["Basis", `${BASIS[r.designation_basis]}. ${esc(atlas.vocabularies.designation_basis[r.designation_basis])}`],
     r.adopted_date || r.adopted_note ? ["Adopted", [esc(r.adopted_date), esc(r.adopted_note)].filter(Boolean).join(". ")] : null,
     ["Source", sourceLink(r.source_id, r.source_url, r.source_locator)],
     r.identification_source_id && r.identification_source_id !== r.source_id ? ["Identification", sourceLink(r.identification_source_id)] : null,
@@ -146,7 +142,7 @@ function recordBlock(r) {
     <p class="meta">${kind}${date}</p>
     <h3>${esc(r.plant_name)}</h3>
     <p class="sci"><i>${esc(name)}</i> ${esc(r.taxonomic_authority)}</p>
-    <div class="badges">${isReported(r) ? badge("reported", STATUS) : ""}${badge(r.nativity_status, NATIVITY)}</div>
+    <div class="badges">${badge(r.official_status, STATUS)}${badge(r.nativity_status, NATIVITY)}</div>
     <p>${esc(r.biogeographical_interpretation)}</p>
     ${r.classification_notes ? `<p class="note">${esc(r.classification_notes)}</p>` : ""}
     <details><summary>Evidence and reasoning</summary>
@@ -158,16 +154,16 @@ function recordBlock(r) {
 
 function renderPanel(c) {
   const all = recordsBy[c.country_code] || [];
-  const official = all.filter((r) => r.official_status === "official");
-  const other = all.filter((r) => r.official_status !== "official");
+  const counted = all.filter((r) => COUNTED.has(r.official_status));
+  const other = all.filter((r) => !COUNTED.has(r.official_status));
   $("panel-body").innerHTML = `
     <h3 class="country">${esc(c.country)}</h3>
-    <div class="badges">${badge(countryStatus(c), STATUS)}${official.length ? badge(c.country_nativity, NATIVITY) : ""}</div>
+    <div class="badges">${badge(countryStatus(c), STATUS)}${counted.length ? badge(c.country_nativity, NATIVITY) : ""}</div>
     ${c.mixed_basis ? `<p class="muted">${esc(atlas.vocabularies.mixed_basis[c.mixed_basis])}</p>` : ""}
-    ${official.length ? "" : `<p>${esc(c.status_explanation)}</p>
+    ${counted.length ? `<p>${esc(c.status_explanation)}</p>` : `<p>${esc(c.status_explanation)}</p>
       <p class="meta">Source: ${sourceLink(c.source_id, c.source_url, c.source_locator)}${c.supporting_source_ids.map((id) => "; " + sourceLink(id)).join("")}</p>`}
     ${c.notes ? `<p class="note">${esc(c.notes)}</p>` : ""}
-    ${official.map(recordBlock).join("")}
+    ${counted.map(recordBlock).join("")}
     ${other.length ? `<h4>Other claims</h4>${other.map(recordBlock).join("")}` : ""}`;
   $("panel-body").scrollTop = 0;
 }
@@ -187,13 +183,9 @@ function styleFor(f) {
 function renderLegend() {
   const s = atlas.summary;
   const counts = mode === "nativity" ? s.country_nativity : statusCounts();
-  const vocab = mode === "nativity" ? atlas.vocabularies.country_nativity : {
-    ...atlas.vocabularies.official_status,
-    official: "At least one emblem has an identified instrument or recognition on a government website.",
-    reported: atlas.vocabularies.designation_basis.unspecified,
-  };
-  const title = mode === "nativity" ? "Nativity of counted emblems" : "Official status";
-  const hint = mode === "nativity" ? "Is the plant native to the country?" : "Has a government designated a plant, or is the record still unverified?";
+  const vocab = mode === "nativity" ? atlas.vocabularies.country_nativity : atlas.vocabularies.official_status;
+  const title = mode === "nativity" ? "Nativity of counted emblems" : "Designation status";
+  const hint = mode === "nativity" ? "Is the plant native to the country?" : "Was a designating instrument read, a government page only, or only a Lim et al. report?";
   $("legend").innerHTML = `<p><b>${title}</b> <span class="muted">${hint}</span></p><ul>${Object.keys(counts).filter((k) => counts[k])
     .map((k) => `<li title="${esc(vocab[k])}"><i style="background:${scale()[k][1]}"></i>${scale()[k][0]} <small>${counts[k]}</small></li>`).join("")}</ul>`;
 }

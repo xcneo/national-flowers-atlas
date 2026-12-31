@@ -2,11 +2,11 @@
 
 # Methodology
 
-Version 2.0.0, 2026-12-30.
+Version 2.1.0, 2026-12-31.
 
-The atlas asks two separate questions about each national plant emblem: whether a state has officially designated it, and whether the plant is native to that country.
+The atlas asks two separate questions about each national plant emblem: whether a state has designated it, and whether the plant is native to that country.
 
-**What "official" means here.** Lim, Tan and Tan (2013) are a lead, not proof. Where that survey is still the only source read, the record is labelled "Reported official, not independently verified" and marked `unspecified`. That applies to 90 of the 137 records coded `official` (66%). Wikipedia and news reports are not treated as proof.
+**Designation, recognition and report are different.** A record is `designated` only when a constitution, statute, legislative resolution or executive instrument was read, or a government page describing such an instrument was read. A government page that names a national plant, without an instrument, is `recognised`. Recognition is not designation. Lim, Tan and Tan (2013) are a lead. Where that survey is still the only source read, the record is `reported`, not official. This release has 37 designated records, 10 recognised records and 90 reported records. Wikipedia and news reports are not treated as proof.
 
 ## Evidence and inference
 
@@ -35,28 +35,30 @@ Wikipedia and other popular lists are used only to document unofficial claims. T
 
 | Value | Definition | Count |
 |---|---|---|
-| `official` | Designated by a state authority, or reported official by Lim et al. (2013) and not independently verified. designation_basis separates the two: unspecified marks records whose only source read is Lim et al. (2013). | 81 |
+| `designated` | A constitution, statute, legislative resolution or executive instrument designating the plant was read, or a government page describing such an instrument was read. | 23 |
+| `recognised` | A government page recognises the plant as a national emblem. No designating instrument was identified. Recognition is not designation. | 7 |
+| `reported` | Lim et al. (2013) report the plant as official. No designating instrument or government page has been read. This is not a finding that the plant is official. | 51 |
 | `conflicting` | Government sources disagree about whether an official emblem exists. | 6 |
 | `public_vote` | Chosen in an organised public vote, with no government designation found. | 5 |
 | `widely_cited` | Commonly described as a national emblem, with no government designation found. | 1 |
 | `none` | The government confirmed to Lim et al. (2013) that it has no official emblem. | 54 |
 | `unconfirmed` | It is not known whether an official emblem exists. | 52 |
 
-A country with at least one official record is `official`, even if another of its emblems is disputed. In 51 of these 81 countries, every counted record is reported official, not independently verified. Their `strongest_basis` is `unspecified`. Every country that is neither `official` nor `none` carries an `uncertainty_reason` and an explanation.
+A country is `designated` if any record has a designating instrument, or a government page describing one, `recognised` if it has recognition and no instrument, and `reported` if every counted record rests only on Lim et al. Those classes cover 23, 7 and 51 countries. Of the 23 designated countries, the instrument itself was read for 21. 2 rest on a government page describing an instrument. Added together, the three classes are countries with a designation, recognition or report. Every country that is neither `designated` nor `none` carries an `uncertainty_reason` and an explanation.
 
 ### Basis of designation
 
-`designation_basis` records what kind of act created the designation. `evidence_type` records what kind of document was read. The two can differ: Australia's wattle was proclaimed by the Governor-General (`executive_instrument`), and the evidence read was a government page describing that proclamation.
+`designation_basis` records what kind of act is claimed. `evidence_type` records what kind of document was read. The two can differ: Taiwan's plum blossom is recorded from a presidential page describing a 1964 Executive Yuan designation. The instrument itself was not opened.
 
 | Value | Definition | Count |
 |---|---|---|
 | `statutory` | Established in a constitution or by an act or resolution of the national legislature. | 16 |
 | `executive_instrument` | Established by a formal executive act: a decree, proclamation, government resolution or regulation. | 21 |
 | `administrative` | Recognised on a government website or by a ministerial announcement, with no formal instrument identified. | 10 |
-| `unspecified` | Reported official, not independently verified. The only source read is Lim et al. (2013), which does not state a legal basis. | 90 |
+| `unspecified` | The only source read is Lim et al. (2013), which does not state a legal basis. | 90 |
 | `unofficial` | No state designation. | 0 |
 
-Counts are official records. 37 have an identified instrument, 10 rest on recognition by a government body, and 90 remain unverified. To analyse only records with an identified instrument, filter `designation_basis` to `statutory` and `executive_instrument`.
+Counts are designated, recognised and reported records. 37 are designated: an instrument was read, or a government page describing one. 10 rest on recognition by a government body, and 90 remain reports from Lim et al. alone. To analyse only designated records, filter `official_status` to `designated`.
 
 ## Taxonomy
 
@@ -64,12 +66,12 @@ Names are resolved against the World Checklist of Vascular Plants (WCVP), versio
 
 | Value | Definition | Count |
 |---|---|---|
-| `declared_name` | The scientific name given by the source is used as written. | 105 |
+| `declared_name` | The scientific name given by the source is used as written. | 103 |
 | `corrected_spelling` | The declared name is used after correcting its spelling. | 8 |
 | `compiler_identification` | Lim et al. supplied the identification. | 5 |
 | `compiler_best_guess` | Lim et al. supplied the identification and marked it as a best guess. | 6 |
 | `reinterpreted` | The atlas deliberately uses a different taxon from the declared name. | 2 |
-| `inferred_from_vernacular` | The source gives only a common name and the atlas infers the taxon. | 10 |
+| `inferred_from_vernacular` | The source gives only a common name and the atlas infers the taxon. | 12 |
 | `unresolved` | No taxon at genus rank or below could be assigned. | 1 |
 
 Where another identification is plausible, both are scored:
@@ -85,7 +87,7 @@ Where another identification is plausible, both are scored:
 
 ## Nativity
 
-The 135 official designations produce 137 records. One designation can cover several taxa, and one taxon can hold several titles in the same country, so counts of records are not counts of distinct plants. Nativity follows Plants of the World Online (POWO). The atlas reads the World Checklist of Vascular Plants extract that POWO publishes. If POWO lists the plant as native to the country, it is classified as native. A genus counts as native if at least one of its species is native there. Records flagged as doubtful are ignored. A region where the taxon is native but now extinct still counts as native. If the whole native range lies inside the country, the record is labelled endemic.
+The 135 designated, recognised and reported designations produce 137 records. One designation can cover several taxa, and one taxon can hold several titles in the same country, so counts of records are not counts of distinct plants. Removing repeated country-taxon pairs leaves 35 designated taxa, 45 taxa whose government or legal page was read, and 89 reported taxa. Nativity follows Plants of the World Online (POWO). The atlas reads the World Checklist of Vascular Plants extract that POWO publishes. If POWO lists the plant as native to the country, it is classified as native. A genus counts as native if at least one of its species is native there. Species-level results are reported separately, because a genus can pass that rule in a large country even when the plant people have in mind is unclear. Records flagged as doubtful are ignored. A region where the taxon is native but now extinct still counts as native. If the whole native range lies inside the country, the record is labelled endemic.
 
 | Value | Definition | Count |
 |---|---|---|
@@ -101,17 +103,17 @@ The 135 official designations produce 137 records. One designation can cover sev
 
 ### Country-level class and mixed results
 
-Only official records are combined. Unresolved records are ignored unless all records are unresolved.
+Only designated, recognised and reported records are combined. Unresolved records are ignored unless all records are unresolved.
 
 | Value | Definition | Count |
 |---|---|---|
-| `endemic` | Every scored official record is endemic. | 7 |
-| `native` | Every scored official record is native or endemic. | 45 |
-| `mixed` | At least one official record is native or endemic and at least one is introduced, not native or cultivated. | 12 |
-| `not_native` | No official record is native and at least one is introduced or not native. | 14 |
-| `cultivated` | Every scored official record is cultivated. | 3 |
-| `unresolved` | Every official record is unresolved. | 0 |
-| `not_applicable` | There is no official record. | 118 |
+| `endemic` | Every scored designated, recognised or reported record is endemic. | 7 |
+| `native` | Every scored designated, recognised or reported record is native or endemic. | 45 |
+| `mixed` | At least one designated, recognised or reported record is native or endemic and at least one is introduced, not native or cultivated. | 12 |
+| `not_native` | No designated, recognised or reported record is native and at least one is introduced or not native. | 14 |
+| `cultivated` | Every scored designated, recognised or reported record is cultivated. | 3 |
+| `unresolved` | Every designated, recognised or reported record is unresolved. | 0 |
+| `not_applicable` | There is no designated, recognised or reported record. | 118 |
 
 `mixed` can arise in two ways, and `mixed_basis` says which. Separate emblems, such as a native flower and an introduced fruit, are separate designations. A single emblem that names several taxa, such as Grenada's two bougainvillea species, is one designation with several records.
 
@@ -131,7 +133,7 @@ WCVP records distributions in the Level 3 regions of the World Geographical Sche
 4. Overseas territories with their own ISO code, such as Greenland or Réunion, are not counted for the administering state. Integral island regions without their own code, such as the Canary Islands and Hawaii, are counted.
 5. A species is endemic only if none of its native regions includes any other territory.
 
-14 official records rest only on shared regions.
+14 designated, recognised or reported records rest only on shared regions.
 
 ### Shared regions
 
